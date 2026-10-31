@@ -11,6 +11,7 @@ import { Link } from "@/i18n/navigation";
 import { BasalimPageHero } from "@/components/basalim/BasalimPageHero";
 import { BasalimCta } from "@/components/basalim/BasalimCta";
 import { INDUSTRY_CARDS } from "@/lib/basalim/industries-data";
+import { INDUSTRIES_PAGE } from "@/lib/basalim/v2-copy";
 
 const ICONS = {
   hotel: Hotel,
@@ -30,10 +31,10 @@ export function IndustriesOverviewPage({ locale }: Props) {
     <>
       <BasalimPageHero
         locale={locale}
-        titleEn={"Different Industries.\nA Common Belief.\nPeople Make the Difference."}
-        titleAr={"القطاعات التي نخدمها —\nخبرة متنوعة حلول مخصصة لكل قطاع"}
-        subtitleEn="We bring specialized people and talent expertise across key sectors in Saudi Arabia."
-        subtitleAr="نقدم خبرة متخصصة في الموارد البشرية والمواهب عبر القطاعات الرئيسية في المملكة"
+        titleEn={INDUSTRIES_PAGE.titleEn}
+        titleAr={INDUSTRIES_PAGE.titleAr}
+        subtitleEn={INDUSTRIES_PAGE.introEn}
+        subtitleAr={INDUSTRIES_PAGE.introAr}
       />
 
       <section className="bg-white px-4 py-16 md:px-6 md:py-20">
@@ -66,7 +67,7 @@ export function IndustriesOverviewPage({ locale }: Props) {
                     featured ? "text-[#C9A84C]" : "text-[#1A6B5A]",
                   ].join(" ")}
                 >
-                  {isAr ? "اعرف المزيد ←" : "Learn more →"}
+                  {isAr ? "تفاصيل القطاع ←" : "View sector →"}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </span>
               </Link>
@@ -77,10 +78,12 @@ export function IndustriesOverviewPage({ locale }: Props) {
 
       <BasalimCta
         locale={locale}
-        titleEn={"Don't see your industry?\nWe work across all sectors."}
-        titleAr={"قطاعك غير مذكور؟\nنعمل في جميع القطاعات"}
-        buttonEn="Talk to Our Team"
-        buttonAr="تحدث مع فريقنا"
+        titleEn={INDUSTRIES_PAGE.ctaTitleEn}
+        titleAr={INDUSTRIES_PAGE.ctaTitleAr}
+        subtitleEn={INDUSTRIES_PAGE.ctaBodyEn}
+        subtitleAr={INDUSTRIES_PAGE.ctaBodyAr}
+        buttonEn={INDUSTRIES_PAGE.ctaButtonEn}
+        buttonAr={INDUSTRIES_PAGE.ctaButtonAr}
       />
     </>
   );

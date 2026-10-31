@@ -29,8 +29,9 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     categoryLabelAr: "المواهب السعودية",
     titleEn: "The Future of Hospitality Talent in Saudi Arabia",
     titleAr: "مستقبل مواهب الضيافة في المملكة",
-    excerptEn: "How giga-projects and tourism growth are reshaping hospitality hiring and development.",
-    excerptAr: "كيف تعيد المشاريع الكبرى ونمو السياحة تشكيل التوظيف والتطوير في الضيافة.",
+    excerptEn:
+      "Hospitality sector expansion and the resulting needs for workforce planning, training, and leadership preparation.",
+    excerptAr: "توسع قطاع الضيافة السعودي، واحتياجاته من القوى العاملة والتدريب وإعداد القيادات.",
     date: "June 2026",
     readMinutes: 6,
     bodyEn: [
@@ -51,8 +52,10 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     categoryLabelAr: "الناس والثقافة",
     titleEn: "Building a People-First Culture",
     titleAr: "بناء ثقافة تضع الإنسان أولاً",
-    excerptEn: "Practical steps to align leadership behavior, systems and employee experience.",
-    excerptAr: "خطوات عملية لمواءمة سلوك القيادة والأنظمة وتجربة الموظف.",
+    excerptEn:
+      "How organizational culture shapes decision-making, performance management, and employee support.",
+    excerptAr:
+      "كيف تنعكس الثقافة المؤسسية على اتخاذ القرارات وإدارة الأداء والاهتمام بالموظفين.",
     date: "May 2026",
     readMinutes: 5,
     bodyEn: [
@@ -71,10 +74,11 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     category: "leadership",
     categoryLabelEn: "Leadership",
     categoryLabelAr: "القيادة",
-    titleEn: "What Makes Leaders in Saudi Arabia Different",
-    titleAr: "ما الذي يميّز القادة في المملكة",
-    excerptEn: "Regional context, vision alignment and bilingual teams shape effective leadership.",
-    excerptAr: "السياق المحلي ومواءمة الرؤية والفرق ثنائية اللغة تشكل قيادة فعالة.",
+    titleEn: "What Sets Leaders Apart in Saudi Arabia",
+    titleAr: "ما الذي يميز القادة في المملكة",
+    excerptEn:
+      "Developing leadership capabilities that combine local context with modern management requirements.",
+    excerptAr: "تطوير القدرات القيادية التي تجمع بين فهم السياق المحلي ومتطلبات الإدارة الحديثة.",
     date: "April 2026",
     readMinutes: 7,
     bodyEn: [
@@ -95,8 +99,9 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     categoryLabelAr: "استشارات الموارد البشرية",
     titleEn: "Wellbeing at Work: Why It Matters Now",
     titleAr: "الرفاهية في العمل: لماذا تهم الآن",
-    excerptEn: "Wellbeing links directly to retention, productivity and employer brand.",
-    excerptAr: "ترتبط الرفاهية مباشرة بالاحتفاظ والإنتاجية وعلامة صاحب العمل.",
+    excerptEn:
+      "The role of workloads, clear communication, and development opportunities in supporting employees.",
+    excerptAr: "دور عبء العمل والتواصل الواضح وفرص التطور في دعم الموظفين.",
     date: "March 2026",
     readMinutes: 4,
     bodyEn: [
@@ -117,8 +122,8 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     categoryLabelAr: "التوظيف",
     titleEn: "Saudization in 2026: What You Need to Know",
     titleAr: "السعودة في 2026: ما تحتاج معرفته",
-    excerptEn: "Planning, pipelines and employer brand for sustainable Saudi talent outcomes.",
-    excerptAr: "التخطيط ومسارات المواهب وعلامة صاحب العمل لنتائج سعودة مستدامة.",
+    excerptEn: "Saudi workforce planning and the creation of career and development pathways.",
+    excerptAr: "تخطيط القوى العاملة السعودية وإعداد المسارات الوظيفية والتطويرية.",
     date: "February 2026",
     readMinutes: 6,
     bodyEn: [
@@ -139,8 +144,9 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     categoryLabelAr: "الضيافة",
     titleEn: "Building a Pre-Opening HR Plan That Works",
     titleAr: "بناء خطة موارد بشرية قبل الافتتاح",
-    excerptEn: "Timeline, roles and training waves for successful property launches.",
-    excerptAr: "الجدول الزمني والأدوار وموجات التدريب لإطلاقات ناجحة.",
+    excerptEn:
+      "Planning staffing needs, hiring timelines, and training before a hospitality project launches.",
+    excerptAr: "تحديد احتياجات الموظفين وتوقيت التعيين والتدريب قبل انطلاق مشروع الضيافة.",
     date: "January 2026",
     readMinutes: 8,
     bodyEn: [

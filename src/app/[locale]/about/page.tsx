@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { AboutBasalimPage } from "@/components/basalim/AboutBasalimPage";
+import { ABOUT_INTRO, BASALIM_BRAND } from "@/lib/basalim/v2-copy";
 
 export async function generateMetadata({
   params,
@@ -9,10 +10,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const isAr = locale === "ar";
-  const title = isAr ? "من نحن | استشارات بصيلم" : "About Us | Basalim Consulting";
-  const description = isAr
-    ? "تعرف على استشارات بصيلم — رؤيتنا ومهمتنا وفريقنا المتخصص في دعم نمو الأعمال في المملكة العربية السعودية."
-    : "Learn about Basalim Consulting — our vision, mission, and expert team driving business growth in Saudi Arabia.";
+  const title = isAr ? `من نحن | ${BASALIM_BRAND.ar}` : `About Us | ${BASALIM_BRAND.en}`;
+  const description = isAr ? ABOUT_INTRO.ar : ABOUT_INTRO.en;
   return {
     title,
     description,

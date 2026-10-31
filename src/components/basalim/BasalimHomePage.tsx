@@ -6,16 +6,36 @@ import {
   Handshake,
   Heart,
   Hotel,
+  Landmark,
+  Rocket,
   Search,
   BookOpen,
   Crown,
+  Stethoscope,
   Target,
+  Users,
 } from "lucide-react";
+import { INDUSTRY_CARDS } from "@/lib/basalim/industries-data";
 import { HeshamFounderPhoto } from "@/components/basalim/HeshamFounderPhoto";
 import { QudrahtechHomeSplitSection } from "@/components/basalim/QudrahtechHomeSplitSection";
 import { BookConsultationButton } from "@/components/basalim/BookConsultationButton";
 import { JoinQudrahtechButton } from "@/components/basalim/JoinQudrahtechButton";
 import { HESHAM_LINKEDIN_URL, qudratakMarketingHref } from "@/lib/basalim-public";
+import {
+  BASALIM_BRAND,
+  FOUNDER_HOME,
+  HOME_ACHIEVEMENTS,
+  HOME_CTA,
+  HOME_CLIENTS,
+  HOME_HERO,
+  HOME_INDUSTRIES,
+  HOME_INSIGHTS,
+  HOME_SERVICES,
+  CLIENT_LOGOS,
+  WHY_BASALIM,
+  WHY_BASALIM_INTRO,
+} from "@/lib/basalim/v2-copy";
+import { INSIGHT_ARTICLES } from "@/lib/basalim/insights-articles";
 
 type BasalimHomePageProps = {
   locale: string;
@@ -24,136 +44,58 @@ type BasalimHomePageProps = {
 export function BasalimHomePage({ locale }: BasalimHomePageProps) {
   const isAr = locale === "ar";
 
-  const stats = isAr
-    ? [
-        { n: "2,000+", l: "محترف تم تدريبه وتوظيفه" },
-        { n: "100+", l: "مشروع منجز" },
-        { n: "52%", l: "نسبة توظيف المواهب" },
-        { n: "4", l: "مجالات خدمة رئيسية" },
-      ]
-    : [
-        { n: "2,000+", l: "Professionals trained" },
-        { n: "100+", l: "Projects delivered" },
-        { n: "52%", l: "Placement rate" },
-        { n: "4", l: "Service areas" },
-      ];
+  const stats = HOME_ACHIEVEMENTS.stats.map((s) => ({
+    n: s.n,
+    l: isAr ? s.labelAr : s.labelEn,
+  }));
 
-  const services = [
-    {
-      icon: Building2,
-      titleEn: "Organizational Development",
-      titleAr: "التطوير التنظيمي",
-      descEn: "Structure, roles, performance and people systems that scale.",
-      descAr: "بناء الهياكل وأنظمة الأداء",
-      href: "/services/organizational-development",
-      featured: false,
-    },
-    {
-      icon: Search,
-      titleEn: "Talent Acquisition & Recruitment",
-      titleAr: "التوظيف والاستقطاب",
-      descEn: "Find and secure the right people faster.",
-      descAr: "من البحث حتى التعيين الناجح",
-      href: "/services/talent-acquisition",
-      featured: false,
-    },
-    {
-      icon: BookOpen,
-      titleEn: "Learning & Development",
-      titleAr: "التعلم والتطوير",
-      descEn: "Training journeys that build real capability.",
-      descAr: "برامج تطوير تبني قدرات حقيقية",
-      href: "/services/learning-development",
-      featured: false,
-    },
-    {
-      icon: Crown,
-      titleEn: "Leadership Development",
-      titleAr: "تطوير القيادات",
-      descEn: "Develop the leaders your organization needs to thrive.",
-      descAr: "صناع التميز يبدأون من هنا",
-      href: "/services/leadership-development",
-      featured: false,
-    },
-    {
-      icon: Hotel,
-      titleEn: "Hospitality & Tourism Solutions",
-      titleAr: "حلول الضيافة والسياحة",
-      descEn: "Specialized people expertise for the hospitality sector.",
-      descAr: "خبرة متخصصة في قطاع الضيافة",
-      href: "/services/hospitality-tourism",
-      featured: false,
-    },
-    {
-      icon: Building2,
-      titleEn: "Build Your People Function",
-      titleAr: "بناء وظيفة الموارد البشرية",
-      descEn: "Set up your HR foundation from strategy to systems.",
-      descAr: "نبني وظيفة الموارد البشرية من الأساس إلى التميز",
-      href: "/services/people-function",
-      featured: true,
-    },
-  ];
+  const serviceIcons: Record<string, typeof Building2> = {
+    "organizational-development": Building2,
+    "talent-acquisition": Search,
+    "learning-development": BookOpen,
+    "leadership-development": Crown,
+    "hospitality-tourism": Hotel,
+    "people-function": Building2,
+    "hr-advisory": Handshake,
+  };
+  const services = HOME_SERVICES.cards.map((card) => ({
+    icon: serviceIcons[card.slug] ?? Building2,
+    titleEn: card.titleEn,
+    titleAr: card.titleAr,
+    descEn: card.descEn,
+    descAr: card.descAr,
+    href: `/services/${card.slug}`,
+    featured: false,
+  }));
 
-  const values = [
-    {
-      icon: Target,
-      titleEn: "Practical. Not Theoretical.",
-      titleAr: "عملي. وليس نظري.",
-      descEn: "We deliver solutions that work in real business environments.",
-      descAr: "نقدم حلولاً تعمل في بيئات الأعمال الحقيقية",
-    },
-    {
-      icon: Globe2,
-      titleEn: "Regional. But World-Class.",
-      titleAr: "إقليمي. بمستوى عالمي.",
-      descEn: "Saudi-rooted with international standards and global experience.",
-      descAr: "جذور سعودية بمعايير دولية",
-    },
-    {
-      icon: Handshake,
-      titleEn: "Partners. Not Vendors.",
-      titleAr: "شركاء. وليس موردين.",
-      descEn: "We work alongside you, not just deliver and disappear.",
-      descAr: "نعمل إلى جانبك ولا نكتفي بالتسليم",
-    },
-    {
-      icon: Heart,
-      titleEn: "People First. Always.",
-      titleAr: "الإنسان أولاً. دائماً.",
-      descEn: "Every strategy starts and ends with the human element.",
-      descAr: "كل استراتيجية تبدأ وتنتهي بالعنصر البشري",
-    },
-  ];
+  const whyIcons = [Globe2, Target, Heart, Handshake] as const;
+  const values = WHY_BASALIM.map((item, i) => ({
+    icon: whyIcons[i] ?? Target,
+    titleEn: item.en,
+    titleAr: item.ar,
+    descEn: item.descEn,
+    descAr: item.descAr,
+  }));
 
-  const insights = [
-    {
-      catEn: "Saudi Talent",
-      catAr: "المواهب السعودية",
-      titleEn: "The Future of Hospitality Talent in Saudi Arabia",
-      titleAr: "مستقبل مواهب الضيافة في المملكة",
-      date: "June 2026",
-      href: "/insights/hospitality-talent",
-    },
-    {
-      catEn: "People & Culture",
-      catAr: "الناس والثقافة",
-      titleEn: "Building a People-First Culture",
-      titleAr: "بناء ثقافة تضع الإنسان أولاً",
-      date: "May 2026",
-      href: "/insights/people-first-culture",
-    },
-    {
-      catEn: "Leadership",
-      catAr: "القيادة",
-      titleEn: "What Makes Leaders in Saudi Arabia Different",
-      titleAr: "ما الذي يميّز القادة في المملكة",
-      date: "April 2026",
-      href: "/insights/saudi-leadership",
-    },
-  ];
+  const insights = INSIGHT_ARTICLES.slice(0, 3).map((a) => ({
+    catEn: a.categoryLabelEn,
+    catAr: a.categoryLabelAr,
+    titleEn: a.titleEn,
+    titleAr: a.titleAr,
+    excerptEn: a.excerptEn,
+    excerptAr: a.excerptAr,
+    date: a.date,
+    href: `/insights/${a.slug}`,
+  }));
 
-  const trusted = ["AMARA", "TIME", "CLINIQUE LA PRAIRIE", "wirgan"];
+  const industryIcons: Record<string, typeof Building2> = {
+    hotel: Hotel,
+    building: Building2,
+    health: Stethoscope,
+    rocket: Rocket,
+    landmark: Landmark,
+    users: Users,
+  };
 
   const qudratakHref = qudratakMarketingHref();
 
@@ -163,27 +105,13 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
       <section className="relative flex min-h-[100dvh] flex-col justify-center bg-gradient-to-br from-[#0D1F2D] to-[#1A3A2A] px-4 pb-36 pt-[max(6rem,env(safe-area-inset-top,0px)+4.5rem)] sm:pb-32 md:px-6 md:pb-28 md:pt-24">
         <div className="mx-auto w-full max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A84C]">
-            {isAr ? "الإنسان. المواهب. النمو." : "People. Talent. Growth."}
+            {isAr ? BASALIM_BRAND.ar : BASALIM_BRAND.en}
           </p>
           <h1 className="mt-4 max-w-3xl text-[2rem] font-extrabold leading-[1.08] text-white sm:text-[2.75rem] md:text-[4.5rem] md:leading-[1.05]">
-            {isAr ? (
-              <>
-                نبني الإنسان
-                <br />
-                نصنع فرصاً أكبر
-              </>
-            ) : (
-              <>
-                People
-                <br />
-                Create Progress.
-              </>
-            )}
+            {isAr ? HOME_HERO.titleAr : HOME_HERO.titleEn}
           </h1>
-          <p className="mt-6 max-w-[540px] text-base text-white/80 sm:text-lg">
-            {isAr
-              ? "استشارات في تطوير رأس المال البشري والتطوير التنظيمي لأعمال أكثر استدامة"
-              : "Empowering businesses, teams and future leaders to achieve ambitious outcomes for sustainable growth."}
+          <p className="mt-6 max-w-[640px] text-base text-white/80 sm:text-lg">
+            {isAr ? HOME_HERO.subtitleAr : HOME_HERO.subtitleEn}
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-4">
             <BookConsultationButton className="w-full sm:w-auto" />
@@ -230,15 +158,13 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
       <section className="bg-white px-4 py-20 md:px-6">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#1A6B5A]">
-            {isAr ? "خدماتنا" : "Our Services"}
+            {isAr ? HOME_SERVICES.titleAr : HOME_SERVICES.titleEn}
           </p>
           <h2 className="mt-2 text-2xl font-bold text-[#0D1F2D] sm:text-3xl md:text-[2.625rem]">
-            {isAr ? "من الاستراتيجية إلى الأثر الحقيقي" : "From Strategy to Real Impact."}
+            {isAr ? HOME_SERVICES.titleAr : HOME_SERVICES.titleEn}
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-[#6B7280]">
-            {isAr
-              ? "حلول متكاملة لبناء الفرد والمنظمات"
-              : "End-to-end people, talent and organization solutions for businesses ready to grow."}
+            {isAr ? HOME_SERVICES.introAr : HOME_SERVICES.introEn}
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((card) => {
@@ -271,12 +197,67 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
                       featured ? "text-[#C9A84C]" : "text-[#1A6B5A]",
                     ].join(" ")}
                   >
-                    {isAr ? "اعرف المزيد" : "Learn more"}
+                    {isAr ? "تفاصيل الخدمة" : "View Service"}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               );
             })}
+          </div>
+          <div className="mt-10 text-center">
+            <Link
+              href="/services"
+              className="inline-flex rounded-md bg-[#1A6B5A] px-8 py-3 text-sm font-semibold text-white hover:bg-[#155A4A]"
+            >
+              {isAr ? "استعرض جميع الخدمات" : "Explore All Services"}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="bg-[#F5F3EE] px-4 py-20 md:px-6">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#1A6B5A]">
+            {isAr ? HOME_INDUSTRIES.titleAr : HOME_INDUSTRIES.titleEn}
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-[#0D1F2D] sm:text-3xl md:text-[2.625rem]">
+            {isAr ? HOME_INDUSTRIES.titleAr : HOME_INDUSTRIES.titleEn}
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg text-[#6B7280]">
+            {isAr ? HOME_INDUSTRIES.introAr : HOME_INDUSTRIES.introEn}
+          </p>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRY_CARDS.map((card) => {
+              const Icon = industryIcons[card.icon] ?? Building2;
+              return (
+                <Link
+                  key={card.slug}
+                  href={`/industries/${card.slug}`}
+                  className="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <Icon className="h-8 w-8 text-[#1A6B5A]" aria-hidden />
+                  <h3 className="mt-4 text-lg font-bold text-[#0D1F2D]">
+                    {isAr ? card.titleAr : card.titleEn}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#6B7280]">
+                    {isAr ? card.descAr : card.descEn}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1A6B5A]">
+                    {isAr ? "تفاصيل القطاع" : "View sector"}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-10">
+            <Link
+              href="/industries"
+              className="inline-flex rounded-md border-2 border-[#0D1F2D] px-8 py-3 text-sm font-semibold text-[#0D1F2D] hover:bg-white/50"
+            >
+              {isAr ? "استعرض القطاعات" : "Explore Industries"}
+            </Link>
           </div>
         </div>
       </section>
@@ -290,20 +271,17 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
           />
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-[#1A6B5A]">
-              {isAr ? "رسالة من" : "A message from"}
+              {isAr ? FOUNDER_HOME.sectionAr : FOUNDER_HOME.sectionEn}
             </p>
-            <h2 className="mt-2 text-[1.75rem] font-bold text-[#0D1F2D]">Hesham Basalim</h2>
-            <p className="text-[#1A6B5A]">
-              {isAr ? "المؤسس والمستشار الإداري" : "Founder & Managing Consultant"}
-            </p>
+            <h2 className="mt-2 text-[1.75rem] font-bold text-[#0D1F2D]">{FOUNDER_HOME.name}</h2>
+            <p className="text-[#1A6B5A]">{isAr ? FOUNDER_HOME.roleAr : FOUNDER_HOME.roleEn}</p>
             <p className="mt-6 text-5xl leading-none text-[#1A6B5A]/30" aria-hidden>
               &ldquo;
             </p>
             <blockquote className="text-lg leading-relaxed text-[#374151]">
-              {isAr
-                ? "عندما يكسب الإنسان، تكسب المنظمات والمجتمعات. كل مشروع نأخذه يُبنى على هذا الاعتقاد."
-                : "When people grow, organizations and communities move forward. Every engagement we take on is built on that belief."}
+              {isAr ? FOUNDER_HOME.quoteAr : FOUNDER_HOME.quoteEn}
             </blockquote>
+            <p className="mt-4 text-[#6B7280]">{isAr ? FOUNDER_HOME.bodyAr : FOUNDER_HOME.bodyEn}</p>
             <a
               href={HESHAM_LINKEDIN_URL}
               target="_blank"
@@ -316,20 +294,28 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
         </div>
       </section>
 
-      {/* Trusted by */}
+      {/* Clients */}
       <section className="border-y border-gray-100 bg-white px-4 py-12 md:px-6">
-        <p className="text-center text-sm uppercase tracking-wide text-[#6B7280]">
-          {isAr ? "يثق بنا قادة المنظمات" : "Trusted by leading organizations"}
-        </p>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wide text-[#6B7280]">
+            {isAr ? HOME_CLIENTS.titleAr : HOME_CLIENTS.titleEn}
+          </p>
+          <p className="mt-3 text-[#6B7280]">{isAr ? HOME_CLIENTS.bodyAr : HOME_CLIENTS.bodyEn}</p>
+        </div>
         <div className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-8 md:gap-12">
-          {trusted.map((name) => (
+          {CLIENT_LOGOS.map((logo) => (
             <span
-              key={name}
-              className="rounded border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-400 opacity-60 transition-opacity hover:opacity-100"
+              key={logo.shortEn}
+              className="rounded border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-400 opacity-60"
             >
-              {name}
+              {isAr ? logo.shortAr : logo.shortEn}
             </span>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/clients" className="text-sm font-semibold text-[#1A6B5A] hover:underline">
+            {isAr ? `${HOME_CLIENTS.linkAr} ←` : `${HOME_CLIENTS.linkEn} →`}
+          </Link>
         </div>
       </section>
 
@@ -337,10 +323,11 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
       <section className="bg-[#0D1F2D] px-4 py-20 text-white md:px-6">
         <div className="mx-auto max-w-7xl">
           <h2 className="max-w-3xl text-3xl font-bold md:text-[2.625rem]">
-            {isAr
-              ? "كل تحدٍّ في مجال الناس هو فرصة للنمو"
-              : "Every People Challenge is a Growth Opportunity."}
+            {isAr ? "لماذا باسالم؟" : "Why Basalim?"}
           </h2>
+          <p className="mt-4 max-w-3xl text-white/75">
+            {isAr ? WHY_BASALIM_INTRO.ar : WHY_BASALIM_INTRO.en}
+          </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => {
               const Icon = v.icon;
@@ -364,14 +351,14 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
       {/* Insights */}
       <section className="bg-white px-4 py-20 md:px-6">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#1A6B5A]">Insights</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#1A6B5A]">
+            {isAr ? HOME_INSIGHTS.titleAr : HOME_INSIGHTS.titleEn}
+          </p>
           <h2 className="mt-2 text-3xl font-bold text-[#0D1F2D] md:text-[2.625rem]">
-            {isAr ? "أفكار تُقدّم الناس إلى الأمام" : "Ideas That Move People Forward."}
+            {isAr ? HOME_INSIGHTS.titleAr : HOME_INSIGHTS.titleEn}
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-[#6B7280]">
-            {isAr
-              ? "وجهات نظر عملية حول الناس والقيادة ومستقبل العمل"
-              : "Practical perspectives on people, leadership and the future of work."}
+            {isAr ? HOME_INSIGHTS.introAr : HOME_INSIGHTS.introEn}
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {insights.map((item) => (
@@ -386,7 +373,10 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
                 <h3 className="mt-3 text-lg font-bold text-[#0D1F2D] group-hover:text-[#1A6B5A]">
                   {isAr ? item.titleAr : item.titleEn}
                 </h3>
-                <p className="mt-4 text-sm text-[#6B7280]">{item.date}</p>
+                <p className="mt-3 text-sm text-[#6B7280]">
+                  {isAr ? item.excerptAr : item.excerptEn}
+                </p>
+                <p className="mt-4 text-xs text-[#9CA3AF]">{item.date}</p>
               </Link>
             ))}
           </div>
@@ -395,7 +385,7 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
               href="/insights"
               className="inline-flex rounded-md bg-[#1A6B5A] px-8 py-3 text-sm font-semibold text-white hover:bg-[#155A4A]"
             >
-              {isAr ? "عرض جميع المقالات ←" : "View All Insights →"}
+              {isAr ? "استعرض المقالات ←" : "Explore Articles →"}
             </Link>
           </div>
         </div>
@@ -405,21 +395,19 @@ export function BasalimHomePage({ locale }: BasalimHomePageProps) {
       <section className="bg-[#F5F3EE] px-4 py-20 text-center md:px-6">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold text-[#0D1F2D] md:text-[2.625rem]">
-            {isAr ? "هل أنت مستعد لبناء منظمة أقوى؟" : "Ready to Build a Stronger Organization?"}
+            {isAr ? HOME_CTA.titleAr : HOME_CTA.titleEn}
           </h2>
           <p className="mt-4 text-lg text-[#6B7280]">
-            {isAr
-              ? "دعنا نتحدث عن تحديات مواردك البشرية"
-              : "Let's talk about your people, talent and organization challenges."}
+            {isAr ? HOME_CTA.bodyAr : HOME_CTA.bodyEn}
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <BookConsultationButton className="w-full sm:w-auto" />
             <JoinQudrahtechButton className="w-full sm:w-auto" />
             <Link
-              href="/services"
+              href="/contact"
               className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border-2 border-[#0D1F2D] px-8 py-3.5 text-sm font-semibold text-[#0D1F2D] hover:bg-white/50 sm:w-auto"
             >
-              {isAr ? "استكشف خدماتنا" : "Explore Our Services"}
+              {isAr ? "تواصل معنا" : "Contact Us"}
             </Link>
           </div>
         </div>

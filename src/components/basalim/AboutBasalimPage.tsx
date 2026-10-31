@@ -5,36 +5,32 @@ import { Link } from "@/i18n/navigation";
 import { BasalimPageHero } from "@/components/basalim/BasalimPageHero";
 import { BasalimStatsRow } from "@/components/basalim/BasalimStatsRow";
 import { BasalimCta } from "@/components/basalim/BasalimCta";
+import {
+  ABOUT_APPROACH,
+  ABOUT_INTRO,
+  ABOUT_MISSION,
+  ABOUT_VALUES,
+  ABOUT_VISION,
+  FOUNDER_ABOUT,
+  FOUNDER_HOME,
+  WHY_BASALIM,
+} from "@/lib/basalim/v2-copy";
 
 type AboutBasalimPageProps = { locale: string };
 
 export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
   const isAr = locale === "ar";
 
-  const values = [
-    { en: "Integrity", ar: "النزاهة" },
-    { en: "Excellence", ar: "التميز" },
-    { en: "Partnership", ar: "الشراكة" },
-    { en: "Impact", ar: "الأثر" },
-    { en: "People", ar: "الإنسان" },
-  ];
-
-  const whyPoints = [
-    { en: "Saudi-rooted expertise", ar: "خبرة سعودية الجذور" },
-    { en: "International standards", ar: "معايير دولية" },
-    { en: "End-to-end solutions", ar: "حلول متكاملة" },
-    { en: "Long-term partnerships", ar: "شراكات طويلة الأمد" },
-    { en: "Measurable outcomes", ar: "نتائج قابلة للقياس" },
-  ];
+  const whyPoints = WHY_BASALIM.map((w) => ({ en: w.en, ar: w.ar }));
 
   return (
     <>
       <BasalimPageHero
         locale={locale}
-        titleEn={"More People.\nCreate Brighter Tomorrows."}
-        titleAr={"من نحن — شركاؤك في بناء\nمستقبل الفرص"}
-        subtitleEn="Basalim Consulting is a Saudi-based HR consulting firm. We help businesses grow by building the people capability, culture and talent that power sustainable growth."
-        subtitleAr="باسالم كونسلتينج شركة استشارية متخصصة في بناء مستقبل الفرص والمنظمات"
+        titleEn="About Us"
+        titleAr="من نحن"
+        subtitleEn={ABOUT_INTRO.en}
+        subtitleAr={ABOUT_INTRO.ar}
       />
 
       <section className="bg-white px-4 py-16 md:px-6 md:py-20">
@@ -42,52 +38,68 @@ export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
           <div>
             <h2 className="text-3xl font-bold text-[#0D1F2D]">{isAr ? "من نحن" : "Who We Are"}</h2>
             <p className="mt-6 text-lg leading-relaxed text-[#6B7280]">
-              {isAr
-                ? "نحن شركة استشارية سعودية في مجال الموارد البشرية. نساعد الشركات على بناء قدرات الأفراد وتطوير ثقافات عالية الأداء ودفع النمو المستدام."
-                : "Basalim Consulting is a Saudi HR consulting firm. We help businesses build the people capability, cross high-performing cultures, and drive sustainable growth."}
+              {isAr ? ABOUT_INTRO.ar : ABOUT_INTRO.en}
             </p>
           </div>
           <div className="rounded-2xl bg-[#F5F3EE] p-8">
             <HeshamFounderPhoto locale={locale} className="aspect-[3/4] w-full max-w-sm mx-auto" />
             <blockquote className="mt-6 text-lg italic text-[#0D1F2D]">
-              {isAr
-                ? "عندما يكسب الإنسان، تكسب المنظمات والمجتمعات."
-                : "When people grow, organizations and communities move forward."}
+              {isAr ? FOUNDER_HOME.quoteAr : FOUNDER_HOME.quoteEn}
             </blockquote>
-            <p className="mt-2 font-semibold text-[#1A6B5A]">Hesham Basalim</p>
+            <p className="mt-2 font-semibold text-[#1A6B5A]">{FOUNDER_HOME.name}</p>
           </div>
         </div>
       </section>
 
       <section className="bg-[#F5F3EE] px-4 py-16 md:px-6">
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
-          <div className="rounded-xl bg-white p-8 shadow-sm">
-            <h3 className="text-lg font-bold text-[#1A6B5A]">{isAr ? "الرؤية" : "Vision"}</h3>
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#0D1F2D]">
+            {isAr ? ABOUT_APPROACH.titleAr : ABOUT_APPROACH.titleEn}
+          </h2>
+          <p className="mt-4 max-w-3xl text-[#6B7280]">
+            {isAr ? ABOUT_APPROACH.introAr : ABOUT_APPROACH.introEn}
+          </p>
+          <ol className="mt-10 grid gap-6 md:grid-cols-5">
+            {ABOUT_APPROACH.steps.map((step, i) => (
+              <li key={step.en} className="rounded-xl bg-white p-6 shadow-sm">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A6B5A] text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 font-bold text-[#0D1F2D]">{isAr ? step.ar : step.en}</h3>
+                <p className="mt-2 text-sm text-[#6B7280]">{isAr ? step.descAr : step.descEn}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-16 md:px-6">
+        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+          <div className="rounded-xl bg-[#F5F3EE] p-8">
+            <h3 className="text-lg font-bold text-[#1A6B5A]">
+              {isAr ? ABOUT_VISION.titleAr : ABOUT_VISION.titleEn}
+            </h3>
             <p className="mt-3 text-xl font-semibold text-[#0D1F2D]">
-              {isAr ? "غدٍ أكثر إنسانية." : "A More Human Tomorrow."}
+              {isAr ? ABOUT_VISION.ar : ABOUT_VISION.en}
             </p>
           </div>
-          <div className="rounded-xl bg-white p-8 shadow-sm">
-            <h3 className="text-lg font-bold text-[#1A6B5A]">{isAr ? "الرسالة" : "Mission"}</h3>
-            <p className="mt-3 text-[#0D1F2D]">
-              {isAr
-                ? "شريكك في بناء مستقبل الفرص والمنظمات."
-                : "To be the trusted partner for organizations building stronger people systems."}
-            </p>
+          <div className="rounded-xl bg-[#F5F3EE] p-8">
+            <h3 className="text-lg font-bold text-[#1A6B5A]">
+              {isAr ? ABOUT_MISSION.titleAr : ABOUT_MISSION.titleEn}
+            </h3>
+            <p className="mt-3 text-[#0D1F2D]">{isAr ? ABOUT_MISSION.ar : ABOUT_MISSION.en}</p>
           </div>
-          <div className="rounded-xl bg-white p-8 shadow-sm md:col-span-1">
-            <h3 className="text-lg font-bold text-[#1A6B5A]">{isAr ? "القيم" : "Values"}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {values.map((v) => (
-                <li
-                  key={v.en}
-                  className="rounded-full bg-[#1A6B5A]/10 px-3 py-1 text-sm font-medium text-[#1A6B5A]"
-                >
-                  {isAr ? v.ar : v.en}
-                </li>
-              ))}
-            </ul>
-          </div>
+        </div>
+        <div className="mx-auto mt-8 max-w-7xl">
+          <h3 className="text-lg font-bold text-[#1A6B5A]">{isAr ? "قيمنا" : "Our Values"}</h3>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ABOUT_VALUES.map((v) => (
+              <li key={v.en} className="rounded-xl border border-gray-100 p-6">
+                <p className="font-bold text-[#0D1F2D]">{isAr ? v.ar : v.en}</p>
+                <p className="mt-2 text-sm text-[#6B7280]">{isAr ? v.descAr : v.descEn}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -95,7 +107,7 @@ export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
 
       <section className="border-y border-gray-100 bg-white px-4 py-12 text-center md:px-6">
         <p className="text-lg font-semibold text-[#0D1F2D]">
-          {isAr ? "يثق بنا قادة المنظمات" : "Trusted by ambitious organizations"}
+          {isAr ? "شركات عملنا معها" : "Organizations We Have Worked With"}
         </p>
         <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-center gap-8 opacity-70 grayscale md:gap-10">
           {["AMARA", "TIME", "CLINIQUE LA PRAIRIE", "wirgan"].map((name) => (
@@ -108,7 +120,7 @@ export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
           href="/clients"
           className="mt-8 inline-flex text-sm font-semibold text-[#1A6B5A] hover:underline"
         >
-          {isAr ? "اقرأ قصص النجاح ←" : "Read success stories →"}
+          {isAr ? "استعرض قصص النجاح ←" : "Explore Success Stories →"}
         </Link>
       </section>
 
@@ -120,19 +132,12 @@ export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
             priority
           />
           <div>
-            <h2 className="text-3xl font-bold text-[#0D1F2D]">Hesham Basalim</h2>
+            <h2 className="text-3xl font-bold text-[#0D1F2D]">{FOUNDER_HOME.name}</h2>
             <p className="mt-2 text-[#1A6B5A]">
-              {isAr ? "المؤسس والمستشار الإداري" : "Founder & Managing Consultant"}
+              {isAr ? FOUNDER_HOME.roleAr : FOUNDER_HOME.roleEn}
             </p>
             <p className="mt-6 leading-relaxed text-[#6B7280]">
-              {isAr
-                ? "يقود هشام باسالم باسالم كونسلتينج برؤية تضع الإنسان في قلب كل مشروع. بخبرة تمتد في استشارات الموارد البشرية والتطوير التنظيمي، يعمل مع المنظمات لبناء قدرات فرقها وثقافاتها بما يحقق نمواً مستداماً."
-                : "Hesham Basalim leads Basalim Consulting with a belief that people are at the center of every successful organization. With deep experience in HR consulting and organizational development, he partners with clients to build capability, culture and talent systems that last."}
-            </p>
-            <p className="mt-6 text-lg font-medium text-[#0D1F2D]">
-              {isAr
-                ? "عندما يكسب الإنسان، تكسب المنظمات والمجتمعات."
-                : "When people grow, organizations and communities move forward."}
+              {isAr ? FOUNDER_ABOUT.ar : FOUNDER_ABOUT.en}
             </p>
             <BasalimLinkedInLink
               className="mt-6 text-[#1A6B5A] hover:text-[#155A4A]"
@@ -159,8 +164,10 @@ export function AboutBasalimPage({ locale }: AboutBasalimPageProps) {
 
       <BasalimCta
         locale={locale}
-        titleEn="Ready to start?"
-        titleAr="مستعد للبدء؟"
+        titleEn="Let's Discuss Your Company's Needs"
+        titleAr="لنناقش احتياجات شركتك"
+        subtitleEn="Contact the Basalim team to discuss your HR challenges and opportunities for development."
+        subtitleAr="تواصل مع فريق باسالم لبحث تحديات الموارد البشرية وفرص تطويرها."
         buttonEn="Book a consultation"
         buttonAr="احجز استشارة"
       />

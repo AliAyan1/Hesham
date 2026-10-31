@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { INSIGHT_ARTICLES, type InsightCategory } from "@/lib/basalim/insights-articles";
+import { INSIGHTS_PAGE } from "@/lib/basalim/v2-copy";
 
 const TABS: { id: InsightCategory; en: string; ar: string }[] = [
   { id: "all", en: "All", ar: "الكل" },
@@ -47,6 +48,9 @@ export function InsightsPageClient({ locale }: Props) {
       </div>
 
       <section className="bg-[#FAFAF9] px-4 py-16 md:px-6">
+        <h2 className="mx-auto mb-10 max-w-7xl text-xl font-bold text-[#0D1F2D]">
+          {isAr ? INSIGHTS_PAGE.latestAr : INSIGHTS_PAGE.latestEn}
+        </h2>
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((article) => (
             <Link
@@ -64,7 +68,8 @@ export function InsightsPageClient({ locale }: Props) {
                 {isAr ? article.excerptAr : article.excerptEn}
               </p>
               <p className="mt-4 text-xs text-[#9CA3AF]">
-                {isAr ? "فريق باسالم كونسلتينج" : "Basalim Consulting Team"} · {article.date} ·{" "}
+                {isAr ? "فريق باسالم لاستشارات الموارد البشرية" : "Basalim HR Consulting Team"} ·{" "}
+                {article.date} ·{" "}
                 {article.readMinutes} {isAr ? "دقائق" : "min read"}
               </p>
             </Link>

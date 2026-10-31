@@ -36,10 +36,8 @@ export default async function ContactPage({
       <BasalimContactPage
         locale={locale}
         email={content["contact_email"] ?? t("emailValue")}
-        addressEn={content["contact_address"] ?? t("locationValue")}
-        addressAr={content["contact_address"] ?? t("locationValue")}
-        hoursEn={content["contact_hours"] ?? t("responseValue")}
-        hoursAr={content["contact_hours"] ?? t("responseValue")}
+        addressEn={content["contact_address"] ?? "Jeddah, Saudi Arabia"}
+        addressAr={content["contact_address"] ?? "جدة، المملكة العربية السعودية"}
       />
     </PublicLayout>
   );

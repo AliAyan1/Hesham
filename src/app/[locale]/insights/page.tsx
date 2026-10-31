@@ -1,6 +1,7 @@
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { BasalimPageHero } from "@/components/basalim/BasalimPageHero";
 import { InsightsPageClient } from "@/components/basalim/InsightsPageClient";
+import { INSIGHTS_PAGE } from "@/lib/basalim/v2-copy";
 
 export default async function InsightsIndexPage({
   params,
@@ -13,10 +14,10 @@ export default async function InsightsIndexPage({
     <PublicLayout locale={locale}>
       <BasalimPageHero
         locale={locale}
-        titleEn={"Ideas That Move\nPeople Forward."}
-        titleAr={"المعرفة والرؤى —\nأفكار تُقدّم الناس إلى الأمام"}
-        subtitleEn="Practical perspectives on people, leadership and the future of work in Saudi Arabia."
-        subtitleAr="وجهات نظر عملية حول الناس والقيادة ومستقبل العمل في المملكة"
+        titleEn={INSIGHTS_PAGE.titleEn}
+        titleAr={INSIGHTS_PAGE.titleAr}
+        subtitleEn={INSIGHTS_PAGE.introEn}
+        subtitleAr={INSIGHTS_PAGE.introAr}
       />
       <InsightsPageClient locale={locale} />
     </PublicLayout>

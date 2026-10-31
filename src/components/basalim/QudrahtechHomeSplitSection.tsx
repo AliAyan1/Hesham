@@ -1,61 +1,15 @@
-import {
-  Brain,
-  Briefcase,
-  ChevronLeft,
-  ChevronRight,
-  Users,
-  Video,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleDot } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import {
   QUDRAH_PLATFORM_NAME,
   QUDRAH_PLATFORM_NAME_AR,
 } from "@/lib/basalim-public";
+import { QUDRAHTECH_HOME } from "@/lib/basalim/v2-copy";
 import { cn } from "@/lib/cn";
 
 type QudrahtechHomeSplitSectionProps = {
   locale: string;
 };
-
-type FeatureRow = {
-  Icon: LucideIcon;
-  titleEn: string;
-  titleAr: string;
-  subtitleEn: string;
-  subtitleAr: string;
-};
-
-const FEATURES: FeatureRow[] = [
-  {
-    Icon: Brain,
-    titleEn: "Scientific assessment",
-    titleAr: "تقييم نفسي علمي",
-    subtitleEn: "ProfileXT-style psychometric evaluation across 19 traits",
-    subtitleAr: "تقييم مبني على منهجية بروفايل إكس تي",
-  },
-  {
-    Icon: Video,
-    titleEn: "AI video interviews",
-    titleAr: "مقابلات فيديو بالذكاء الاصطناعي",
-    subtitleEn: "Lara conducts interviews in 6 languages",
-    subtitleAr: "لارا تجري المقابلات بـ 6 لغات",
-  },
-  {
-    Icon: Users,
-    titleEn: "Mentor marketplace",
-    titleAr: "سوق المرشدين المهنيين",
-    subtitleEn: "Connect with certified career mentors",
-    subtitleAr: "تواصل مع مرشدين مهنيين معتمدين",
-  },
-  {
-    Icon: Briefcase,
-    titleEn: "Smart job matching",
-    titleAr: "مطابقة وظيفية ذكية",
-    subtitleEn: "AI matches you to the right roles automatically",
-    subtitleAr: "الذكاء الاصطناعي يطابقك مع الأدوار المناسبة",
-  },
-];
 
 export function QudrahtechHomeSplitSection({ locale }: QudrahtechHomeSplitSectionProps) {
   const isAr = locale === "ar";
@@ -82,25 +36,15 @@ export function QudrahtechHomeSplitSection({ locale }: QudrahtechHomeSplitSectio
           )}
         >
           <span className="inline-block rounded-[20px] bg-[rgba(201,168,76,0.2)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[2px] text-[#C9A84C]">
-            {isAr ? "مبادرة من باسالم كونسلتينج" : "An Initiative by Basalim Consulting"}
+            {isAr ? "مبادرة من باسالم لاستشارات الموارد البشرية" : "An Initiative by Basalim HR Consulting"}
           </span>
 
           <h2 className="mt-4 text-2xl font-bold leading-[1.2] text-white sm:text-3xl md:text-[36px]">
-            {isAr ? (
-              "اكتشف قدرتك"
-            ) : (
-              <>
-                Discover
-                <br />
-                {QUDRAH_PLATFORM_NAME}
-              </>
-            )}
+            {isAr ? QUDRAHTECH_HOME.titleAr : QUDRAHTECH_HOME.titleEn}
           </h2>
 
           <p className="mt-3 max-w-xl text-sm leading-[1.7] text-white/65">
-            {isAr
-              ? "اكتشف إمكاناتك. طوّر قدراتك. وصل إلى الفرصة المناسبة"
-              : "Discover your potential. Build your capability. Move closer to the right opportunity."}
+            {isAr ? QUDRAHTECH_HOME.introAr : QUDRAHTECH_HOME.introEn}
           </p>
 
           <div
@@ -153,7 +97,7 @@ export function QudrahtechHomeSplitSection({ locale }: QudrahtechHomeSplitSectio
               href="#qudrahtech-features"
               className="inline-flex items-center rounded-lg border-[1.5px] border-white/30 bg-transparent px-6 py-3 text-sm text-white transition-colors hover:border-white/50 hover:bg-white/5"
             >
-              {isAr ? "تعرف على المزيد" : "Learn more"}
+              {isAr ? "اكتشف منصة قدرتك" : "Discover Qudrahtech"}
             </a>
           </div>
         </div>
@@ -167,32 +111,17 @@ export function QudrahtechHomeSplitSection({ locale }: QudrahtechHomeSplitSectio
           )}
         >
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#1A6B5A]">
-            {isAr ? "لماذا قدرتك؟" : `Why ${QUDRAH_PLATFORM_NAME}?`}
+            {isAr ? "خدمات المنصة" : "Platform Services"}
           </p>
 
-          <ul className="mt-5 flex flex-col gap-5">
-            {FEATURES.map(({ Icon, titleEn, titleAr, subtitleEn, subtitleAr }) => (
+          <ul className="mt-5 flex flex-col gap-4">
+            {(isAr ? QUDRAHTECH_HOME.bulletsAr : QUDRAHTECH_HOME.bulletsEn).map((line) => (
               <li
-                key={titleEn}
-                className={cn(
-                  "flex gap-3.5",
-                  isAr ? "flex-row-reverse" : "flex-row",
-                )}
+                key={line}
+                className={cn("flex gap-3", isAr ? "flex-row-reverse" : "flex-row")}
               >
-                <div
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1A6B5A]"
-                  aria-hidden
-                >
-                  <Icon className="h-4 w-4 text-white" strokeWidth={2} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[13px] font-semibold text-[#0D1F2D]">
-                    {isAr ? titleAr : titleEn}
-                  </p>
-                  <p className="mt-0.5 text-xs leading-[1.5] text-[#6B7280]">
-                    {isAr ? subtitleAr : subtitleEn}
-                  </p>
-                </div>
+                <CircleDot className="mt-0.5 h-4 w-4 shrink-0 text-[#1A6B5A]" aria-hidden />
+                <p className="text-sm leading-relaxed text-[#374151]">{line}</p>
               </li>
             ))}
           </ul>

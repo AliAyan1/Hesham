@@ -1,7 +1,11 @@
 import { Check, X } from "lucide-react";
 import { QudratakInnerHero } from "@/components/qudratak/QudratakInnerHero";
 import { PlatformButton } from "@/components/qudratak/PlatformCta";
-import { QUDRATAK_PRICING, type PricingPlanId } from "@/lib/basalim/qudratak-data";
+import {
+  QUDRATAK_MARKETING,
+  QUDRATAK_PRICING,
+  type PricingPlanId,
+} from "@/lib/basalim/qudratak-data";
 import { QudrahtechRegisterUrl } from "@/lib/basalim-public";
 import { cn } from "@/lib/cn";
 
@@ -20,8 +24,10 @@ export function QudratakPricingPage({ locale }: Props) {
     <>
       <QudratakInnerHero
         locale={locale}
-        titleEn="Choose the Right Plan for You."
-        titleAr="اختر الباقة المناسبة لك"
+        titleEn="Pricing and Plans"
+        titleAr="الأسعار والباقات"
+        subtitleEn={QUDRATAK_MARKETING.pricingIntroEn}
+        subtitleAr={QUDRATAK_MARKETING.pricingIntroAr}
       />
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-16 md:grid-cols-2 lg:grid-cols-4 md:px-6">

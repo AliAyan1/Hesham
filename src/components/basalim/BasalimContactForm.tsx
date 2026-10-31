@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { z } from "zod";
+import { CONTACT_PAGE } from "@/lib/basalim/v2-copy";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -79,9 +80,7 @@ export function BasalimContactForm({ locale }: BasalimContactFormProps) {
     return (
       <div className="rounded-2xl border border-[#1A6B5A]/30 bg-[#1A6B5A]/5 p-10 text-center">
         <p className="text-lg font-semibold text-[#0D1F2D]">
-          {isAr
-            ? "تم الإرسال بنجاح! سنتواصل معك خلال 24 ساعة."
-            : "Message sent successfully! We'll be in touch within 24 hours."}
+          {isAr ? CONTACT_PAGE.successAr : CONTACT_PAGE.successEn}
         </p>
       </div>
     );
@@ -91,9 +90,7 @@ export function BasalimContactForm({ locale }: BasalimContactFormProps) {
     <form onSubmit={onSubmit} className="rounded-2xl bg-white p-8 shadow-lg">
       {status === "error" ? (
         <p className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          {isAr
-            ? "تعذر الإرسال. يرجى مراسلتنا عبر البريد مباشرة."
-            : "Failed to send. Please email us directly."}
+          {isAr ? CONTACT_PAGE.errorAr : CONTACT_PAGE.errorEn}
         </p>
       ) : null}
 
@@ -119,7 +116,7 @@ export function BasalimContactForm({ locale }: BasalimContactFormProps) {
           />
         </label>
         <label className="block text-sm font-medium text-[#374151]">
-          {isAr ? "البريد الإلكتروني *" : "Work Email *"}
+          {isAr ? "البريد الإلكتروني *" : "Email Address *"}
           <input
             name="email"
             type="email"
@@ -146,46 +143,42 @@ export function BasalimContactForm({ locale }: BasalimContactFormProps) {
             onChange={onChange}
             className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2.5"
           >
-            <option value="hospitality">{isAr ? "الضيافة" : "Hospitality"}</option>
-            <option value="real-estate">{isAr ? "العقارات" : "Real Estate"}</option>
-            <option value="healthcare">{isAr ? "الرعاية الصحية" : "Healthcare"}</option>
-            <option value="startup">{isAr ? "ناشئة" : "Startup"}</option>
-            <option value="government">{isAr ? "حكومي" : "Government"}</option>
+            <option value="hospitality">{isAr ? "الضيافة والسياحة" : "Hospitality and Tourism"}</option>
+            <option value="real-estate">{isAr ? "العقارات والمشاريع الكبرى" : "Real Estate and Major Projects"}</option>
+            <option value="healthcare">{isAr ? "الرعاية الصحية والعافية" : "Healthcare and Wellness"}</option>
+            <option value="startups">{isAr ? "الشركات الناشئة والمتوسطة" : "Startups and SMEs"}</option>
+            <option value="government">{isAr ? "القطاع الحكومي وشبه الحكومي" : "Government and Semi-Government"}</option>
+            <option value="family-business">{isAr ? "الشركات العائلية" : "Family Businesses"}</option>
             <option value="other">{isAr ? "أخرى" : "Other"}</option>
           </select>
         </label>
         <label className="block text-sm font-medium text-[#374151]">
-          {isAr ? "الخدمة المطلوبة" : "Service Needed"}
+          {isAr ? "الخدمة المطلوبة" : "Service Required"}
           <select
             name="service"
             value={form.service}
             onChange={onChange}
             className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2.5"
           >
-            <option value="od">{isAr ? "التطوير التنظيمي" : "OD"}</option>
-            <option value="recruitment">{isAr ? "التوظيف" : "Recruitment"}</option>
-            <option value="ld">{isAr ? "التعلم والتطوير" : "L&D"}</option>
-            <option value="leadership">{isAr ? "القيادة" : "Leadership"}</option>
-            <option value="hospitality">{isAr ? "الضيافة" : "Hospitality"}</option>
-            <option value="people-function">{isAr ? "وظيفة الموارد البشرية" : "People Function"}</option>
-            <option value="advisory">{isAr ? "استشارات" : "Advisory"}</option>
+            <option value="od">{isAr ? "التطوير التنظيمي" : "Organizational Development"}</option>
+            <option value="recruitment">{isAr ? "التوظيف والاستقطاب" : "Talent Acquisition and Recruitment"}</option>
+            <option value="ld">{isAr ? "التعلم والتطوير" : "Learning and Development"}</option>
+            <option value="leadership">{isAr ? "تطوير القيادات" : "Leadership Development"}</option>
+            <option value="hospitality">{isAr ? "حلول الضيافة والسياحة" : "Hospitality and Tourism Solutions"}</option>
+            <option value="people-function">{isAr ? "تأسيس إدارة الموارد البشرية" : "HR Function Setup"}</option>
+            <option value="advisory">{isAr ? "استشارات الموارد البشرية" : "HR Advisory"}</option>
             <option value="other">{isAr ? "أخرى" : "Other"}</option>
           </select>
         </label>
       </div>
       <label className="mt-4 block text-sm font-medium text-[#374151]">
-        {isAr ? "الرسالة" : "Message"}
+        {isAr ? "تفاصيل الاستفسار *" : "Inquiry Details *"}
         <textarea
           name="message"
           required
           rows={5}
           value={form.message}
           onChange={onChange}
-          placeholder={
-            isAr
-              ? "أخبرنا عن منظمتك وكيف يمكننا مساعدتك"
-              : "Tell us about your organization and how we can help"
-          }
           className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2.5"
         />
       </label>
@@ -199,8 +192,8 @@ export function BasalimContactForm({ locale }: BasalimContactFormProps) {
             ? "جاري الإرسال..."
             : "Sending..."
           : isAr
-            ? "إرسال الرسالة"
-            : "Send Message"}
+            ? "إرسال الاستفسار"
+            : "Send Inquiry"}
       </button>
     </form>
   );

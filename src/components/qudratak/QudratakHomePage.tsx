@@ -1,137 +1,123 @@
-import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { PlatformButton } from "@/components/qudratak/PlatformCta";
-import {
-  QUDRATAK_FEATURES,
-  QUDRATAK_JOURNEY,
-} from "@/lib/basalim/qudratak-data";
+import { QudratakPlatformPricingSection } from "@/components/qudratak/QudratakPlatformPricingSection";
+import { QUDRATAK_MARKETING } from "@/lib/basalim/qudratak-data";
 import { QudrahtechRegisterUrl } from "@/lib/basalim-public";
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=80";
 
 type Props = { locale: string };
 
 export function QudratakHomePage({ locale }: Props) {
   const isAr = locale === "ar";
+  const m = QUDRATAK_MARKETING;
   const registerUrl = QudrahtechRegisterUrl(locale, { plan: "free" });
-  const StepArrow = isAr ? ChevronLeft : ChevronRight;
-
-  const stats = [
-    { value: "+1,500", labelEn: "Young professionals", labelAr: "شاب مستفيد" },
-    { value: "+200", labelEn: "Opportunities", labelAr: "فرصة متاحة" },
-  ];
+  const employerUrl = QudrahtechRegisterUrl(locale, { role: "employer" });
 
   return (
     <>
-      <section className="relative flex min-h-[max(560px,calc(100dvh-4.5rem))] items-center overflow-hidden text-white">
-        <Image
-          src={HERO_IMAGE}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-black/60" aria-hidden />
-        <div className="relative mx-auto w-full max-w-7xl px-4 py-24 md:px-6 md:py-32">
-          <p className="text-[13px] font-semibold tracking-wide text-[#C9A84C]">
-            {isAr ? "مبادرة من باسالم كونسلتينج" : "An Initiative by Basalim Consulting"}
+      <section className="bg-gradient-to-br from-[#0D1F2D] to-[#1A3A2A] px-4 py-24 text-white md:px-6 md:py-32">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-3xl font-bold md:text-5xl">Qudrahtech</h1>
+          <p className="mt-6 text-lg leading-relaxed text-white/85">
+            {isAr ? m.heroIntroAr : m.heroIntroEn}
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-[4rem] md:leading-[1.05]">
-            {isAr ? "قدرتك أكبر مما تتوقع" : "Your Potential Is Greater Than You Think."}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/90 md:text-xl">
-            {isAr
-              ? "اكتشف، طوّر مهاراتك، تواصل مع المرشدين، واحصل على الفرص"
-              : "Discover your strengths. Develop your skills. Connect with mentors. Find your opportunity."}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <PlatformButton href={registerUrl} variant="gold">
-              {isAr ? "ابدأ من هنا" : "Get Started"}
-            </PlatformButton>
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center justify-center rounded-md border-2 border-white px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              {isAr ? "كيف تعمل" : "How It Works"}
-            </a>
-            <a
-              href="#pricing"
-              className="inline-flex items-center justify-center rounded-md border-2 border-white/40 px-6 py-3 text-sm font-semibold text-white/95 transition-opacity hover:opacity-90"
-            >
-              {isAr ? "الباقات والأسعار" : "See Plans"}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-gray-100 bg-white py-12">
-        <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-12 px-4 md:px-6">
-          {stats.map((s) => (
-            <div key={s.value} className="text-center">
-              <p className="text-3xl font-bold text-[#1A6B5A] md:text-4xl">{s.value}</p>
-              <p className="mt-1 text-sm text-[#6B7280]">{isAr ? s.labelAr : s.labelEn}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="how-it-works" className="scroll-mt-24 bg-white px-4 py-16 md:px-6 md:py-24">
-        <div className="mx-auto max-w-7xl text-center">
-          <h2 className="text-3xl font-bold text-[#0D1F2D] md:text-4xl">
-            {isAr ? "رحلتك المهنية في مكان واحد" : "Your Career Journey. All in One Place."}
-          </h2>
-        </div>
-        <div className="mx-auto mt-12 flex max-w-7xl gap-4 overflow-x-auto pb-4 md:px-2">
-          {QUDRATAK_JOURNEY.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.titleEn} className="flex shrink-0 items-center gap-2">
-                <div className="flex w-[168px] flex-col items-center rounded-xl border border-gray-100 bg-[#F5F3EE]/50 p-5 text-center shadow-sm">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1A6B5A]/10">
-                    <Icon className="h-6 w-6 text-[#1A6B5A]" aria-hidden />
-                  </div>
-                  <p className="mt-3 font-bold text-[#0D1F2D]">
-                    {isAr ? step.titleAr : step.titleEn}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#6B7280]">
-                    {isAr ? step.descAr : step.descEn}
-                  </p>
-                </div>
-                {i < QUDRATAK_JOURNEY.length - 1 ? (
-                  <StepArrow className="hidden h-5 w-5 shrink-0 text-[#C9A84C] md:block" aria-hidden />
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-12 text-center">
-          <PlatformButton href={registerUrl} variant="gold" className="px-8 py-3.5">
-            {isAr ? "ابدأ رحلتك" : "Start Your Journey"}
+          <PlatformButton href={registerUrl} variant="gold" className="mt-10">
+            {isAr ? m.joinCtaAr : m.joinCtaEn}
           </PlatformButton>
         </div>
       </section>
 
-      <section className="bg-[#F5F3EE] px-4 py-16 md:px-6 md:py-24">
+      <section className="bg-white px-4 py-16 md:px-6">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-3xl font-bold text-[#0D1F2D] md:text-4xl">
-            {isAr ? "كل ما تحتاجه في مكان واحد" : "Everything You Need in One Place."}
+          <h2 className="text-2xl font-bold text-[#0D1F2D] md:text-3xl">
+            {isAr ? m.whoForTitleAr : m.whoForTitleEn}
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {QUDRATAK_FEATURES.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div key={f.titleEn} className="rounded-xl bg-white p-8 shadow-sm">
-                  <Icon className="h-8 w-8 text-[#1A6B5A]" aria-hidden />
-                  <h3 className="mt-4 text-lg font-bold text-[#0D1F2D]">
-                    {isAr ? f.titleAr : f.titleEn}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#6B7280]">{isAr ? f.descAr : f.descEn}</p>
-                </div>
-              );
-            })}
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {m.audiences.map((a) => (
+              <article key={a.titleEn} className="rounded-xl border border-gray-100 p-6 shadow-sm">
+                <h3 className="font-bold text-[#1A6B5A]">{isAr ? a.titleAr : a.titleEn}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#6B7280]">
+                  {isAr ? a.descAr : a.descEn}
+                </p>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F5F3EE] px-4 py-16 md:px-6">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-2xl font-bold text-[#0D1F2D]">
+            {isAr ? m.platformServicesTitleAr : m.platformServicesTitleEn}
+          </h2>
+          <ul className="mt-8 space-y-3">
+            {(isAr ? m.platformServicesAr : m.platformServicesEn).map((line) => (
+              <li key={line} className="flex gap-3 text-[#374151]">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#1A6B5A]" aria-hidden />
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-16 md:px-6">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-bold text-[#0D1F2D]">
+              {isAr ? m.jobSeekersTitleAr : m.jobSeekersTitleEn}
+            </h2>
+            <p className="mt-4 text-[#6B7280]">{isAr ? m.jobSeekersIntroAr : m.jobSeekersIntroEn}</p>
+            <ul className="mt-6 space-y-2 text-sm text-[#374151]">
+              {(isAr ? m.jobSeekersBulletsAr : m.jobSeekersBulletsEn).map((line) => (
+                <li key={line} className="flex gap-2">
+                  <span className="text-[#1A6B5A]">•</span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <PlatformButton href={registerUrl} variant="dark" className="mt-8">
+              {isAr ? m.jobSeekersCtaAr : m.jobSeekersCtaEn}
+            </PlatformButton>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-[#0D1F2D]">
+              {isAr ? m.employersTitleAr : m.employersTitleEn}
+            </h2>
+            <p className="mt-4 text-[#6B7280]">{isAr ? m.employersIntroAr : m.employersIntroEn}</p>
+            <ul className="mt-6 space-y-2 text-sm text-[#374151]">
+              {(isAr ? m.employersBulletsAr : m.employersBulletsEn).map((line) => (
+                <li key={line} className="flex gap-2">
+                  <span className="text-[#1A6B5A]">•</span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <PlatformButton href={employerUrl} variant="dark" className="mt-8">
+              {isAr ? m.employersCtaAr : m.employersCtaEn}
+            </PlatformButton>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="scroll-mt-24">
+        <div className="bg-[#0D1F2D] px-4 py-12 text-center text-white md:px-6">
+          <h2 className="text-2xl font-bold">{isAr ? "الأسعار والباقات" : "Pricing and Plans"}</h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/75">
+            {isAr ? m.pricingIntroAr : m.pricingIntroEn}
+          </p>
+        </div>
+        <QudratakPlatformPricingSection locale={locale} />
+      </section>
+
+      <section className="bg-[#F5F3EE] px-4 py-20 text-center md:px-6">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-2xl font-bold text-[#0D1F2D] md:text-3xl">
+            {isAr ? m.getStartedTitleAr : m.getStartedTitleEn}
+          </h2>
+          <p className="mt-4 text-[#6B7280]">{isAr ? m.getStartedBodyAr : m.getStartedBodyEn}</p>
+          <PlatformButton href={registerUrl} variant="gold" className="mt-8">
+            {isAr ? m.getStartedCtaAr : m.getStartedCtaEn}
+          </PlatformButton>
         </div>
       </section>
     </>

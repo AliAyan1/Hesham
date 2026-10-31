@@ -23,7 +23,8 @@ export function InsightArticlePage({ locale, article, related }: Props) {
             {isAr ? article.titleAr : article.titleEn}
           </h1>
           <p className="mt-4 text-sm text-white/70">
-            {isAr ? "فريق باسالم كونسلتينج" : "Basalim Consulting Team"} · {article.date} ·{" "}
+            {isAr ? "فريق باسالم لاستشارات الموارد البشرية" : "Basalim HR Consulting Team"} ·{" "}
+            {article.date} ·{" "}
             {article.readMinutes} {isAr ? "دقائق قراءة" : "min read"}
           </p>
         </div>

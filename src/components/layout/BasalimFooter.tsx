@@ -9,6 +9,7 @@ import {
   QUDRAH_PLATFORM_NAME,
   QUDRAH_PLATFORM_NAME_AR,
 } from "@/lib/basalim-public";
+import { BASALIM_BRAND, FOOTER_TAGLINE } from "@/lib/basalim/v2-copy";
 
 type BasalimFooterProps = {
   locale: string;
@@ -30,6 +31,9 @@ export async function BasalimFooter({ locale }: BasalimFooterProps) {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <BasalimLogo variant="dark" size="footer" />
+            <p className="mt-4 text-sm leading-relaxed text-white/70">
+              {isAr ? FOOTER_TAGLINE.ar : FOOTER_TAGLINE.en}
+            </p>
             <div className="mt-6">
               <BasalimLinkedInLink />
             </div>
@@ -148,8 +152,8 @@ export async function BasalimFooter({ locale }: BasalimFooterProps) {
           <div className="flex flex-col gap-4 text-sm text-white/60 md:flex-row md:items-center md:justify-between">
             <p>
               {isAr
-                ? "© 2026 باسالم كونسلتينج. جميع الحقوق محفوظة."
-                : "© 2026 Basalim Consulting. All rights reserved."}
+                ? `© 2026 ${BASALIM_BRAND.ar}. جميع الحقوق محفوظة.`
+                : `© 2026 ${BASALIM_BRAND.en}. All rights reserved.`}
             </p>
             <a
               href={joinUrl}

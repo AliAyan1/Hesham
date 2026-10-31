@@ -28,7 +28,7 @@ export function ServiceDetailPage({ locale, config }: ServiceDetailPageProps) {
         <section className="bg-white px-4 py-16 md:px-6 md:py-20">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-2xl font-bold text-[#0D1F2D]">
-              {isAr ? "ما نقدمه" : "What We Deliver"}
+              {isAr ? "ماذا نقدم؟" : "What We Offer"}
             </h2>
             <ul className="mt-8 space-y-3">
               {config.items.map((item) => (
@@ -132,15 +132,20 @@ export function ServiceDetailPage({ locale, config }: ServiceDetailPageProps) {
 
       {config.outcomes ? (
         <section className="bg-[#0D1F2D] px-4 py-16 text-white md:px-6">
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-            {config.outcomes.map((o) => (
-              <div
-                key={o.en}
-                className="rounded-xl border border-white/10 bg-white/5 p-8 text-center"
-              >
-                <p className="text-lg font-semibold">{isAr ? o.ar : o.en}</p>
-              </div>
-            ))}
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-2xl font-bold">
+              {isAr ? "المخرجات" : "Deliverables"}
+            </h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-1">
+              {config.outcomes.map((o) => (
+                <div
+                  key={o.en}
+                  className="rounded-xl border border-white/10 bg-white/5 p-8 text-center"
+                >
+                  <p className="text-lg leading-relaxed">{isAr ? o.ar : o.en}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}

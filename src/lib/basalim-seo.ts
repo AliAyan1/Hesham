@@ -2,21 +2,19 @@ import type { Metadata } from "next";
 import { siteOrigin } from "@/lib/basalim-public";
 
 /** Full application / publisher name (EN | AR). */
-export const BASALIM_SITE_NAME = "Basalim Consulting | باسالم كونسلتينج";
+import { BASALIM_BRAND, HOME_HERO } from "@/lib/basalim/v2-copy";
 
-export const BASALIM_OG_SITE_NAME = "Basalim Consulting";
+export const BASALIM_SITE_NAME = `${BASALIM_BRAND.en} | ${BASALIM_BRAND.ar}`;
 
-export const BASALIM_META_DESCRIPTION_EN =
-  "Basalim Consulting is a leading talent acquisition and HR consultancy in Saudi Arabia, powered by QudrahTech AI platform.";
+export const BASALIM_OG_SITE_NAME = BASALIM_BRAND.en;
 
-export const BASALIM_META_DESCRIPTION_AR =
-  "باسالم كونسلتينج — استشارات توظيف واختيار المواهب في المملكة العربية السعودية";
+export const BASALIM_META_DESCRIPTION_EN = HOME_HERO.subtitleEn;
 
-export const BASALIM_HOME_TITLE_EN =
-  "Basalim Consulting — Talent & Recruitment Solutions | KSA";
+export const BASALIM_META_DESCRIPTION_AR = HOME_HERO.subtitleAr;
 
-export const BASALIM_HOME_TITLE_AR =
-  "باسالم كونسلتينج — حلول المواهب والتوظيف | السعودية";
+export const BASALIM_HOME_TITLE_EN = `${BASALIM_BRAND.en} | ${HOME_HERO.titleEn}`;
+
+export const BASALIM_HOME_TITLE_AR = `${BASALIM_BRAND.ar} | ${HOME_HERO.titleAr}`;
 
 export function basalimMetadataBase(): URL {
   const origin = siteOrigin();
@@ -42,7 +40,7 @@ export function basalimLinkPreviewOpenGraph(): NonNullable<Metadata["openGraph"]
         url: "/logo-basalim-nav.png",
         width: 681,
         height: 465,
-        alt: "Basalim Consulting",
+        alt: BASALIM_BRAND.en,
       },
     ],
   };
@@ -51,7 +49,7 @@ export function basalimLinkPreviewOpenGraph(): NonNullable<Metadata["openGraph"]
 export function basalimLinkPreviewTwitter(): NonNullable<Metadata["twitter"]> {
   return {
     card: "summary_large_image",
-    title: "Basalim Consulting",
+    title: BASALIM_BRAND.en,
     description: BASALIM_META_DESCRIPTION_EN,
     images: ["/logo-basalim-nav.png"],
   };
@@ -62,7 +60,7 @@ export function basalimMetaDescription(locale: string): string {
 }
 
 export function basalimTwitterTitle(locale: string): string {
-  return locale === "ar" ? "باسالم كونسلتينج" : "Basalim Consulting";
+  return locale === "ar" ? BASALIM_BRAND.ar : BASALIM_BRAND.en;
 }
 
 /** Site-wide defaults ([locale]/layout.tsx). */
@@ -73,8 +71,8 @@ export function basalimSiteMetadata(): Metadata {
     title: BASALIM_HOME_TITLE_EN,
     description: BASALIM_META_DESCRIPTION_EN,
     keywords: [
-      "Basalim Consulting",
-      "باسالم كونسلتينج",
+      BASALIM_BRAND.en,
+      BASALIM_BRAND.ar,
       "talent acquisition",
       "HR consultancy",
       "recruitment",
@@ -91,7 +89,7 @@ export function basalimSiteMetadata(): Metadata {
 export function createBasalimRootMetadata(locale: string): Metadata {
   const description = basalimMetaDescription(locale);
   const defaultTitle =
-    locale === "ar" ? "باسالم كونسلتينج | السعودية" : "Basalim Consulting | KSA";
+    locale === "ar" ? `${BASALIM_BRAND.ar} | السعودية` : `${BASALIM_BRAND.en} | KSA`;
 
   return {
     metadataBase: basalimMetadataBase(),
@@ -102,8 +100,8 @@ export function createBasalimRootMetadata(locale: string): Metadata {
     },
     description,
     keywords: [
-      "Basalim Consulting",
-      "باسالم كونسلتينج",
+      BASALIM_BRAND.en,
+      BASALIM_BRAND.ar,
       "talent acquisition",
       "HR consultancy",
       "recruitment",

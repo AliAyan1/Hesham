@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { BasalimPageHero } from "@/components/basalim/BasalimPageHero";
 import { BasalimCta } from "@/components/basalim/BasalimCta";
 import { SERVICES_OVERVIEW_CARDS } from "@/lib/basalim/services-data";
+import { SERVICES_OVERVIEW_PAGE } from "@/lib/basalim/v2-copy";
 
 const ICONS = {
   building: Building2,
@@ -32,13 +33,16 @@ export function ServicesOverviewPage({ locale }: ServicesOverviewPageProps) {
     <>
       <BasalimPageHero
         locale={locale}
-        titleEn="From Strategy to Real Impact."
-        titleAr="خدماتنا — حلول متكاملة لبناء الفرد والمنظمات"
-        subtitleEn="End-to-end people, talent and organization consulting for businesses ready to grow."
-        subtitleAr="استشارات متكاملة في الموارد البشرية والمواهب والتطوير التنظيمي"
+        titleEn="Services"
+        titleAr="خدماتنا"
+        subtitleEn="We provide specialized HR services spanning organizational planning, recruitment, training, leadership development, and HR function setup to help companies manage and develop their people."
+        subtitleAr="نوفر خدمات متخصصة في الموارد البشرية تشمل التخطيط التنظيمي، والتوظيف، والتدريب، وتطوير القيادات، وتأسيس إدارات الموارد البشرية، لمساعدة الشركات على إدارة موظفيها وتطوير أدائهم."
       />
 
       <section className="bg-white px-4 py-16 md:px-6 md:py-20">
+        <p className="mx-auto mb-12 max-w-3xl text-lg text-[#6B7280]">
+          {isAr ? SERVICES_OVERVIEW_PAGE.introAr : SERVICES_OVERVIEW_PAGE.introEn}
+        </p>
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
           {SERVICES_OVERVIEW_CARDS.map((card) => {
             const Icon = ICONS[card.icon as keyof typeof ICONS] ?? Building2;
@@ -79,12 +83,12 @@ export function ServicesOverviewPage({ locale }: ServicesOverviewPageProps) {
 
       <BasalimCta
         locale={locale}
-        titleEn="Not sure which service fits?"
-        titleAr="غير متأكد من الخدمة المناسبة؟"
-        subtitleEn="Book a consultation and we'll help you find the right solution."
-        subtitleAr="احجز استشارة وسنساعدك في اختيار الحل المناسب"
-        buttonEn="Book a Free Consultation"
-        buttonAr="احجز استشارة مجانية"
+        titleEn={SERVICES_OVERVIEW_PAGE.ctaTitleEn}
+        titleAr={SERVICES_OVERVIEW_PAGE.ctaTitleAr}
+        subtitleEn={SERVICES_OVERVIEW_PAGE.ctaBodyEn}
+        subtitleAr={SERVICES_OVERVIEW_PAGE.ctaBodyAr}
+        buttonEn="Book a Consultation"
+        buttonAr="احجز استشارة"
       />
     </>
   );

@@ -3,65 +3,62 @@ import { BasalimPageHero } from "@/components/basalim/BasalimPageHero";
 import { BasalimContactForm } from "@/components/basalim/BasalimContactForm";
 import { BasalimLinkedInLink } from "@/components/layout/BasalimLinkedInLink";
 import { BASALIM_CALENDLY_URL } from "@/lib/basalim-public";
+import { CONTACT_PAGE } from "@/lib/basalim/v2-copy";
 
 type Props = {
   locale: string;
   email: string;
   addressEn: string;
   addressAr: string;
-  hoursEn: string;
-  hoursAr: string;
 };
 
 const CONSULT_CARDS = [
-  { en: "Recruitment", ar: "التوظيف", href: "/services/talent-acquisition" },
-  { en: "Organization Development", ar: "التطوير التنظيمي", href: "/services/organizational-development" },
-  { en: "Training & Leadership", ar: "التدريب والقيادة", href: "/services/learning-development" },
-  { en: "HR Advisory", ar: "الاستشارات", href: "/services/hr-advisory" },
+  { en: "Organizational Development", ar: "التطوير التنظيمي", href: "/services/organizational-development" },
+  { en: "Talent Acquisition and Recruitment", ar: "التوظيف والاستقطاب", href: "/services/talent-acquisition" },
+  { en: "Learning and Development", ar: "التعلم والتطوير", href: "/services/learning-development" },
+  { en: "HR Advisory", ar: "استشارات الموارد البشرية", href: "/services/hr-advisory" },
 ];
 
-export function BasalimContactPage({
-  locale,
-  email,
-  addressEn,
-  addressAr,
-  hoursEn,
-  hoursAr,
-}: Props) {
+export function BasalimContactPage({ locale, email, addressEn, addressAr }: Props) {
   const isAr = locale === "ar";
 
   return (
     <>
       <BasalimPageHero
         locale={locale}
-        titleEn={"Let's Build\nWhat's Next. Together."}
-        titleAr={"تواصل معنا —\nنحن هنا لدعمك"}
-        subtitleEn="We'd love to hear from you"
-        subtitleAr="يسعدنا التواصل معك"
+        titleEn={CONTACT_PAGE.titleEn}
+        titleAr={CONTACT_PAGE.titleAr}
+        subtitleEn={CONTACT_PAGE.introEn}
+        subtitleAr={CONTACT_PAGE.introAr}
         heightClass="min-h-[40vh]"
       />
 
       <section className="bg-[#F5F3EE] px-4 py-16 md:px-6">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
           <aside className="rounded-2xl bg-[#0D1F2D] p-6 text-white sm:p-8 md:p-10">
-            <h2 className="text-xl font-bold">{isAr ? "تواصل معنا" : "Get in touch"}</h2>
+            <h2 className="text-xl font-bold">
+              {isAr ? CONTACT_PAGE.getInTouchAr : CONTACT_PAGE.getInTouchEn}
+            </h2>
             <ul className="mt-8 space-y-6 text-sm">
               <li>
-                <p className="font-semibold">{isAr ? "الموقع" : "Location"}</p>
+                <p className="font-semibold">
+                  {isAr ? CONTACT_PAGE.locationAr : CONTACT_PAGE.locationEn}
+                </p>
                 <p className="mt-1 text-white/75">{isAr ? addressAr : addressEn}</p>
               </li>
               <li>
-                <p className="font-semibold">{isAr ? "البريد الإلكتروني" : "Email"}</p>
+                <p className="font-semibold">{isAr ? CONTACT_PAGE.emailAr : CONTACT_PAGE.emailEn}</p>
                 <a href={`mailto:${email}`} className="mt-1 block text-[#C9A84C] hover:underline">
                   {email}
                 </a>
               </li>
               <li>
-                <p className="font-semibold">{isAr ? "وقت الاستجابة" : "Response time"}</p>
-                <p className="mt-1 text-white/75">
-                  {isAr ? "نرد خلال 24 ساعة" : "We respond within 24 hours"}
+                <p className="font-semibold">
+                  {isAr ? CONTACT_PAGE.hoursLabelAr : CONTACT_PAGE.hoursLabelEn}
                 </p>
-                <p className="mt-1 text-white/60 text-xs">{isAr ? hoursAr : hoursEn}</p>
+                <p className="mt-1 text-white/75">
+                  {isAr ? CONTACT_PAGE.hoursAr : CONTACT_PAGE.hoursEn}
+                </p>
               </li>
             </ul>
             <div className="mt-8">
@@ -73,11 +70,24 @@ export function BasalimContactPage({
               rel="noopener noreferrer"
               className="mt-8 inline-flex w-full items-center justify-center rounded-md bg-[#1A6B5A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#155A4A]"
             >
-              {isAr ? "احجز استشارة" : "Book a Consultation"}
+              {isAr ? CONTACT_PAGE.bookAr : CONTACT_PAGE.bookEn}
             </a>
+            <p className="mt-4 text-xs text-white/60">
+              {isAr ? CONTACT_PAGE.bookIntroAr : CONTACT_PAGE.bookIntroEn}
+            </p>
           </aside>
 
-          <BasalimContactForm locale={locale} />
+          <div>
+            <h2 className="text-xl font-bold text-[#0D1F2D]">
+              {isAr ? CONTACT_PAGE.sendInquiryAr : CONTACT_PAGE.sendInquiryEn}
+            </h2>
+            <p className="mt-2 text-sm text-[#6B7280]">
+              {isAr ? CONTACT_PAGE.formIntroAr : CONTACT_PAGE.formIntroEn}
+            </p>
+            <div className="mt-6">
+              <BasalimContactForm locale={locale} />
+            </div>
+          </div>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
