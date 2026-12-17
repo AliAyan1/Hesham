@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { InitialsAvatar } from "@/components/dashboard/InitialsAvatar";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -233,10 +234,10 @@ function UserRow({
       <td className="px-3 py-2">
         <div className="flex items-center gap-2">
           <InitialsAvatar name={user.name} email={user.email} size="sm" />
-          <div>
+          <Link href={`/dashboard/admin/users/${user.id}`} className="hover:underline">
             <p className="font-medium">{user.name ?? "—"}</p>
             <p className="text-xs text-[#6B7280]">{user.email}</p>
-          </div>
+          </Link>
         </div>
       </td>
       {role === "job-seeker" ? (

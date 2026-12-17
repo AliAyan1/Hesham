@@ -2,6 +2,8 @@ import { AssessmentStatus, InterviewStatus, UserRole } from "@prisma/client";
 import { NextResponse, type NextRequest } from "next/server";
 import { getPrisma } from "@/lib/db";
 import { requireAdminApi } from "@/lib/admin/require-admin";
+import { riyadhAddMonths, riyadhStartOfMonth } from "@/lib/admin/revenue";
+import { loadRevenueLedger, sumLedger } from "@/lib/admin/revenue-ledger";
 
 function csvEscape(value: string | number | null | undefined): string {
   const s = value == null ? "" : String(value);
@@ -62,7 +64,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     assessmentsDone,
     interviewsDone,
     hires,
-    payments,
+    ledger,
   ] = await Promise.all([
     prisma.user.count({ where: { role: UserRole.JOBSEEKER } }),
     prisma.user.count({ where: { role: UserRole.EMPLOYER } }),
@@ -74,16 +76,16 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       where: { status: { in: [InterviewStatus.COMPLETED, InterviewStatus.FLAGGED] } },
     }),
     prisma.application.count({ where: { status: "HIRED" } }),
-    prisma.recruitmentPayment.findMany({
-      where: { status: "PAID" },
-      select: { totalAmount: true, paidAt: true },
-    }),
+    loadRevenueLedger(prisma),
   ]);
 
-  const recruitmentRevenue = payments.reduce((s, p) => s + p.totalAmount, 0);
-  const revenueThisMonth = payments
-    .filter((p) => p.paidAt && p.paidAt >= monthStart)
-    .reduce((s, p) => s + p.totalAmount, 0);
+  const monthStartRiyadh = riyadhStartOfMonth(new Date());
+  const revenueAllTime = sumLedger(ledger.entries);
+  const recruitmentRevenue = revenueAllTime.recruitment;
+  const revenueThisMonth = sumLedger(ledger.entries, {
+    start: monthStartRiyadh,
+    end: riyadhAddMonths(monthStartRiyadh, 1),
+  }).total;
   const passAssessments = await prisma.assessment.count({
     where: { status: AssessmentStatus.COMPLETED, totalScore: { gte: 50 } },
   });
@@ -103,6 +105,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       ["hires", hires],
       ["recruitment_revenue_sar", recruitmentRevenue],
       ["revenue_this_month_sar", revenueThisMonth],
+      ["revenue_all_time_sar", revenueAllTime.total],
       ["assessment_pass_rate_pct", assessmentPassRate],
       ["exported_at", new Date().toISOString()],
     ],

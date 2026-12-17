@@ -15,6 +15,7 @@ import {
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminStatCard } from "@/components/admin/AdminStatCard";
 import { Coins } from "lucide-react";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 import { useAdminPolling } from "@/hooks/useAdminPolling";
 import type { AdminRevenuePayload } from "@/types/admin";
@@ -25,21 +26,32 @@ export default function AdminRevenueClient({ title }: { title: string }) {
   const tc = useTranslations("common");
   const [data, setData] = useState<AdminRevenuePayload | null>(null);
 
+  const [error, setError] = useState(false);
+
   const load = useCallback(async () => {
-    const res = await fetch("/api/admin/revenue", { credentials: "include" });
-    const j = (await res.json()) as { success?: boolean; data?: AdminRevenuePayload };
-    if (j.success && j.data) setData(j.data);
+    try {
+      const res = await fetch("/api/admin/revenue", { credentials: "include" });
+      const j = (await res.json()) as { success?: boolean; data?: AdminRevenuePayload };
+      if (j.success && j.data) {
+        setData(j.data);
+        setError(false);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    }
   }, []);
 
   const { lastUpdated, isLoading, refresh } = useAdminPolling(load, 30000);
 
   function exportCsv() {
     if (!data) return;
-    const header = "date,type,party,amount,total,status\n";
+    const q = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+    const header = "date,type,party,amount,total,status,source\n";
     const rows = data.transactions
-      .map(
-        (r) =>
-          `${r.date},${r.type},${r.partyName},${r.amount},${r.total},${r.status}`,
+      .map((r) =>
+        [r.date, r.type, q(r.partyName), r.amount, r.total, r.status, r.source].join(","),
       )
       .join("\n");
     const blob = new Blob([header + rows], { type: "text/csv" });
@@ -51,6 +63,11 @@ export default function AdminRevenueClient({ title }: { title: string }) {
     URL.revokeObjectURL(url);
   }
 
+  if (!data && error) {
+    return (
+      <ErrorState title={tc("error")} onRetry={() => void refresh()} retryLabel={tc("retry")} />
+    );
+  }
   if (!data) return <LoadingSpinner size="full" label={tc("loading")} />;
 
   return (
@@ -67,6 +84,24 @@ export default function AdminRevenueClient({ title }: { title: string }) {
         <BreakdownCard label="Recruitment" amount={data.breakdown.recruitmentFees} />
         <BreakdownCard label="Sessions" amount={data.breakdown.mentorSessions} />
       </div>
+      {data.estimatedSubscriptions > 0 || data.refunded.count > 0 ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <p className="font-semibold">Not included in the totals above</p>
+          {data.estimatedSubscriptions > 0 ? (
+            <p className="mt-1">
+              SAR {data.estimatedSubscriptions.toLocaleString()} estimated from Pro/Premium
+              accounts that have no payment record (upgraded by an admin or before payments were
+              tracked).
+            </p>
+          ) : null}
+          {data.refunded.count > 0 ? (
+            <p className="mt-1">
+              SAR {data.refunded.amount.toLocaleString()} refunded across {data.refunded.count}{" "}
+              payment(s).
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <div className="rounded-xl border bg-white p-4">
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={data.monthlyChart}>

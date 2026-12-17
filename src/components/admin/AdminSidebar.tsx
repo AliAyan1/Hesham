@@ -33,6 +33,7 @@ const SECTIONS: { titleKey: string; items: NavItem[] }[] = [
   {
     titleKey: "users",
     items: [
+      { href: "/dashboard/admin/users", labelKey: "allUsers", Icon: Users },
       { href: "/dashboard/admin/users/job-seekers", labelKey: "jobSeekers", Icon: Users },
       { href: "/dashboard/admin/users/employers", labelKey: "employers", Icon: Users },
       { href: "/dashboard/admin/users/mentors", labelKey: "mentors", Icon: Users },
@@ -78,6 +79,13 @@ export function AdminSidebar({
 
   const isActive = (href: string) => {
     if (href === "/dashboard/admin") return pathname === href;
+    if (href === "/dashboard/admin/users") {
+      return (
+        pathname === href ||
+        (pathname.startsWith(`${href}/`) &&
+          !/\/users\/(job-seekers|employers|mentors)(\/|$)/.test(pathname))
+      );
+    }
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 

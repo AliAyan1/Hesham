@@ -2185,6 +2185,7 @@
       "system": "System"
     },
     "nav": {
+      "allUsers": "All Users",
       "dashboard": "Dashboard",
       "analytics": "Analytics",
       "jobSeekers": "Job Seekers",

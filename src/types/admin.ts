@@ -153,6 +153,9 @@ export type AdminRevenuePayload = {
   };
   monthlyChart: AdminRevenueMonth[];
   transactions: AdminTransactionRow[];
+  /** Tier-based estimate for paid tiers with no payment record. Not included in the totals above. */
+  estimatedSubscriptions: number;
+  refunded: { amount: number; count: number };
 };
 
 export type AdminTransactionRow = {
@@ -163,6 +166,7 @@ export type AdminTransactionRow = {
   amount: number;
   total: number;
   status: string;
+  source: "payment" | "legacy" | "estimated";
 };
 
 export type AdminAuditRow = {

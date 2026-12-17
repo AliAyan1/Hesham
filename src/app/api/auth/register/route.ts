@@ -14,6 +14,7 @@ import {
 import { isRegistrationOpen as getRegistrationOpen } from "@/lib/settings";
 import { defaultMentorProfileCreate } from "@/lib/mentor/default-mentor-create";
 import { clientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { recordUserEvent } from "@/lib/user-activity";
 
 /**
  * POST /api/auth/register
@@ -113,6 +114,13 @@ export async function POST(
       select: { id: true, email: true, name: true, role: true },
     }),
     );
+
+    await recordUserEvent({
+      userId: user.id,
+      action: "USER_REGISTER",
+      provider: "credentials",
+      requestHeaders: request.headers,
+    });
 
     try {
       await sendEmailVerificationCode({

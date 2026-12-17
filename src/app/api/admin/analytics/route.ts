@@ -2,6 +2,8 @@ import { AssessmentStatus, InterviewStatus, UserRole } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db";
 import { requireAdminApi } from "@/lib/admin/require-admin";
+import { riyadhAddMonths, riyadhStartOfMonth } from "@/lib/admin/revenue";
+import { loadRevenueLedger, sumLedger } from "@/lib/admin/revenue-ledger";
 
 export async function GET(): Promise<NextResponse> {
   const authResult = await requireAdminApi();
@@ -21,7 +23,7 @@ export async function GET(): Promise<NextResponse> {
     assessmentsDone,
     interviewsDone,
     hires,
-    payments,
+    ledger,
   ] = await Promise.all([
     prisma.user.count({ where: { role: UserRole.JOBSEEKER } }),
     prisma.user.count({ where: { role: UserRole.EMPLOYER } }),
@@ -33,16 +35,16 @@ export async function GET(): Promise<NextResponse> {
       where: { status: { in: [InterviewStatus.COMPLETED, InterviewStatus.FLAGGED] } },
     }),
     prisma.application.count({ where: { status: "HIRED" } }),
-    prisma.recruitmentPayment.findMany({
-      where: { status: "PAID" },
-      select: { totalAmount: true, paidAt: true },
-    }),
+    loadRevenueLedger(prisma),
   ]);
 
-  const recruitmentRevenue = payments.reduce((s, p) => s + p.totalAmount, 0);
-  const revenueThisMonth = payments
-    .filter((p) => p.paidAt && p.paidAt >= monthStart)
-    .reduce((s, p) => s + p.totalAmount, 0);
+  const monthStartRiyadh = riyadhStartOfMonth(new Date());
+  const revenueAllTime = sumLedger(ledger.entries);
+  const recruitmentRevenue = revenueAllTime.recruitment;
+  const revenueThisMonth = sumLedger(ledger.entries, {
+    start: monthStartRiyadh,
+    end: riyadhAddMonths(monthStartRiyadh, 1),
+  }).total;
 
   const passAssessments = await prisma.assessment.count({
     where: { status: AssessmentStatus.COMPLETED, totalScore: { gte: 50 } },
@@ -59,7 +61,11 @@ export async function GET(): Promise<NextResponse> {
       assessmentsDone,
       interviewsDone,
       hires,
-      revenue: { recruitmentFees: recruitmentRevenue, thisMonth: revenueThisMonth },
+      revenue: {
+        recruitmentFees: recruitmentRevenue,
+        thisMonth: revenueThisMonth,
+        total: revenueAllTime.total,
+      },
       assessmentPassRate,
     },
   });

@@ -41,9 +41,12 @@ async function main() {
     hasPassword: Boolean(user.password),
   });
 
-  if (user.password) {
-    const ok = await bcrypt.compare("Admin@Qudrahtech2026!", user.password);
-    console.log("password matches Admin@Qudrahtech2026!:", ok);
+  // Optional: verify a password WITHOUT storing it in the repo.
+  //   PowerShell:  $env:CHECK_ADMIN_PASSWORD="..."; npx tsx scripts/check-admin.ts
+  const candidate = process.env.CHECK_ADMIN_PASSWORD;
+  if (user.password && candidate) {
+    const ok = await bcrypt.compare(candidate, user.password);
+    console.log("CHECK_ADMIN_PASSWORD matches:", ok);
   }
 }
 
