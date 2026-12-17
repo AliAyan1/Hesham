@@ -2,19 +2,21 @@ import {
   ApplicationStatus,
   AssessmentStatus,
   InterviewStatus,
-  SessionStatus,
   UserRole,
   type Prisma,
 } from "@prisma/client";
 import { getPrisma } from "@/lib/db";
 import {
-  addMonths,
-  monthKey,
-  monthLabel,
+  riyadhAddMonths,
+  riyadhStartOfMonth,
   startOfDay,
-  startOfMonth,
   subscriptionAmountForTier,
 } from "@/lib/admin/revenue";
+import {
+  loadRevenueLedger,
+  monthlySeries,
+  sumLedger,
+} from "@/lib/admin/revenue-ledger";
 import type {
   AdminActivityItem,
   AdminApplicationStatusBar,
@@ -54,8 +56,7 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
   const prisma = getPrisma();
   const now = new Date();
   const todayStart = startOfDay(now);
-  const monthStart = startOfMonth(now);
-  const lastMonthStart = addMonths(monthStart, -1);
+  const monthStart = riyadhStartOfMonth(now);
   const thirtyDaysAgo = new Date(now);
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
@@ -74,9 +75,7 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
     assessmentsInProgress,
     interviewsCompleted,
     interviewsFlagged,
-    recruitmentPaid,
-    mentorSessionsCompleted,
-    subscriptionUpgrades,
+    ledger,
     applicationsGrouped,
     completedAssessmentsScores,
     usersLast30,
@@ -89,7 +88,6 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
     recentUsers,
     recentJobs,
     recentAssessments,
-    recentPayments,
   ] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { createdAt: { gte: todayStart } } }),
@@ -122,21 +120,7 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
     prisma.videoInterview.count({
       where: { OR: [{ isFlagged: true }, { status: InterviewStatus.FLAGGED }] },
     }),
-    prisma.recruitmentPayment.findMany({
-      where: { status: "PAID" },
-      select: { amount: true, vatAmount: true, totalAmount: true, paidAt: true },
-    }),
-    prisma.mentorSession.findMany({
-      where: { status: SessionStatus.COMPLETED },
-      select: { price: true, endedAt: true, createdAt: true },
-    }),
-    prisma.user.findMany({
-      where: {
-        subscriptionTier: { in: ["PROFESSIONAL", "PREMIUM"] },
-        subscriptionStart: { not: null },
-      },
-      select: { subscriptionTier: true, subscriptionStart: true },
-    }),
+    loadRevenueLedger(prisma),
     prisma.application.groupBy({
       by: ["status"],
       _count: true,
@@ -213,38 +197,23 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
       take: 5,
       include: { user: { select: { name: true } } },
     }),
-    prisma.recruitmentPayment.findMany({
-      where: { status: "PAID" },
-      orderBy: { paidAt: "desc" },
-      take: 5,
-      select: { totalAmount: true, paidAt: true },
-    }),
   ]);
 
   const tierCount = (tier: string) =>
     jobSeekerCounts.find((g) => g.subscriptionTier === tier)?._count ?? 0;
 
-  const recruitmentTotal = recruitmentPaid.reduce((s, p) => s + p.totalAmount, 0);
-  const mentorTotal = mentorSessionsCompleted.reduce((s, m) => s + m.price, 0);
-  const subscriptionTotal = subscriptionUpgrades.reduce(
-    (s, u) => s + subscriptionAmountForTier(u.subscriptionTier),
-    0,
-  );
-  const totalRevenue = recruitmentTotal + mentorTotal + subscriptionTotal;
-
-  const revenueThisMonth =
-    recruitmentPaid
-      .filter((p) => p.paidAt && p.paidAt >= monthStart)
-      .reduce((s, p) => s + p.totalAmount, 0) +
-    mentorSessionsCompleted
-      .filter((m) => {
-        const d = m.endedAt ?? m.createdAt;
-        return d >= monthStart;
-      })
-      .reduce((s, m) => s + m.price, 0) +
-    subscriptionUpgrades
-      .filter((u) => u.subscriptionStart && u.subscriptionStart >= monthStart)
-      .reduce((s, u) => s + subscriptionAmountForTier(u.subscriptionTier), 0);
+  // One ledger for every revenue figure (see revenue-ledger.ts for the money rules).
+  const revenueAll = sumLedger(ledger.entries);
+  const revenueMonth = sumLedger(ledger.entries, {
+    start: monthStart,
+    end: riyadhAddMonths(monthStart, 1),
+  });
+  const totalRevenue = revenueAll.total;
+  const revenueThisMonth = revenueMonth.total;
+  const recentPayments = ledger.entries
+    .filter((e) => e.source !== "estimated")
+    .slice(0, 5)
+    .map((e) => ({ id: e.id, totalAmount: e.total, paidAt: e.date as Date | null }));
 
   const userGrowth: AdminGrowthPoint[] = [];
   for (let i = 29; i >= 0; i--) {
@@ -270,34 +239,7 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
     });
   }
 
-  const revenueByMonth: AdminRevenueMonth[] = [];
-  for (let i = 5; i >= 0; i--) {
-    const mStart = addMonths(monthStart, -i);
-    const mEnd = addMonths(mStart, 1);
-    const subs = subscriptionUpgrades
-      .filter(
-        (u) =>
-          u.subscriptionStart &&
-          u.subscriptionStart >= mStart &&
-          u.subscriptionStart < mEnd,
-      )
-      .reduce((s, u) => s + subscriptionAmountForTier(u.subscriptionTier), 0);
-    const recruit = recruitmentPaid
-      .filter((p) => p.paidAt && p.paidAt >= mStart && p.paidAt < mEnd)
-      .reduce((s, p) => s + p.totalAmount, 0);
-    const sessions = mentorSessionsCompleted
-      .filter((s) => {
-        const d = s.endedAt ?? s.createdAt;
-        return d >= mStart && d < mEnd;
-      })
-      .reduce((sum, s) => sum + s.price, 0);
-    revenueByMonth.push({
-      month: monthLabel(mStart),
-      subscriptions: Math.round(subs),
-      recruitmentFees: Math.round(recruit),
-      mentorSessions: Math.round(sessions),
-    });
-  }
+  const revenueByMonth: AdminRevenueMonth[] = monthlySeries(ledger.entries, 6, now);
 
   const buckets = { excellent: 0, good: 0, pass: 0, failed: 0 };
   for (const a of completedAssessmentsScores) {
@@ -474,7 +416,7 @@ function buildActivityFeed(input: {
     completedAt: Date | null;
     isFlagged: boolean;
   }[];
-  recentPayments: { totalAmount: number; paidAt: Date | null }[];
+  recentPayments: { id: string; totalAmount: number; paidAt: Date | null }[];
   recentAudit: {
     id: string;
     action: string;
@@ -521,7 +463,7 @@ function buildActivityFeed(input: {
   for (const p of input.recentPayments) {
     if (!p.paidAt) continue;
     items.push({
-      id: `pay-${p.paidAt.getTime()}`,
+      id: `pay-${p.id}`,
       emoji: "💰",
       message: `Payment received: SAR ${Math.round(p.totalAmount)}`,
       createdAt: p.paidAt,
@@ -552,146 +494,51 @@ export async function fetchAdminRevenuePayload(): Promise<
 > {
   const prisma = getPrisma();
   const now = new Date();
-  const monthStart = startOfMonth(now);
-  const lastMonthStart = addMonths(monthStart, -1);
+  const monthStart = riyadhStartOfMonth(now);
+  const nextMonthStart = riyadhAddMonths(monthStart, 1);
+  const lastMonthStart = riyadhAddMonths(monthStart, -1);
 
-  const [recruitmentPaid, mentorSessions, subscriptionUsers] = await Promise.all([
-    prisma.recruitmentPayment.findMany({
-      where: { status: "PAID" },
-      include: {
-        employer: { select: { name: true, email: true } },
-        obligation: { select: { id: true } },
-      },
-      orderBy: { paidAt: "desc" },
-      take: 200,
-    }),
-    prisma.mentorSession.findMany({
-      where: { status: SessionStatus.COMPLETED },
-      include: {
-        mentor: { include: { user: { select: { name: true } } } },
-        mentee: { select: { name: true } },
-      },
-      orderBy: { endedAt: "desc" },
-      take: 200,
-    }),
-    prisma.user.findMany({
-      where: {
-        subscriptionTier: { in: ["PROFESSIONAL", "PREMIUM"] },
-        subscriptionStart: { not: null },
-      },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        subscriptionTier: true,
-        subscriptionStart: true,
-      },
-    }),
-  ]);
-
-  const subsAll = subscriptionUsers.reduce(
-    (s, u) => s + subscriptionAmountForTier(u.subscriptionTier),
-    0,
-  );
-  const recruitAll = recruitmentPaid.reduce((s, p) => s + p.totalAmount, 0);
-  const sessionsAll = mentorSessions.reduce((s, m) => s + m.price, 0);
-  const totalAllTime = subsAll + recruitAll + sessionsAll;
-
-  const sumInRange = (
-    start: Date,
-    end: Date,
-  ): { subs: number; recruit: number; sessions: number } => {
-    const subs = subscriptionUsers
-      .filter(
-        (u) =>
-          u.subscriptionStart &&
-          u.subscriptionStart >= start &&
-          u.subscriptionStart < end,
-      )
-      .reduce((s, u) => s + subscriptionAmountForTier(u.subscriptionTier), 0);
-    const recruit = recruitmentPaid
-      .filter((p) => p.paidAt && p.paidAt >= start && p.paidAt < end)
-      .reduce((s, p) => s + p.totalAmount, 0);
-    const sessions = mentorSessions
-      .filter((m) => {
-        const d = m.endedAt ?? m.createdAt;
-        return d >= start && d < end;
-      })
-      .reduce((s, m) => s + m.price, 0);
-    return { subs, recruit, sessions };
-  };
-
-  const thisM = sumInRange(monthStart, addMonths(monthStart, 1));
-  const lastM = sumInRange(lastMonthStart, monthStart);
-  const thisMonthTotal = thisM.subs + thisM.recruit + thisM.sessions;
-  const lastMonthTotal = lastM.subs + lastM.recruit + lastM.sessions;
+  const ledger = await loadRevenueLedger(prisma);
+  const all = sumLedger(ledger.entries);
+  const thisM = sumLedger(ledger.entries, { start: monthStart, end: nextMonthStart });
+  const lastM = sumLedger(ledger.entries, { start: lastMonthStart, end: monthStart });
   const growthPercent =
-    lastMonthTotal > 0
-      ? Math.round(((thisMonthTotal - lastMonthTotal) / lastMonthTotal) * 100)
-      : thisMonthTotal > 0
+    lastM.total > 0
+      ? Math.round(((thisM.total - lastM.total) / lastM.total) * 100)
+      : thisM.total > 0
         ? 100
         : 0;
 
-  const monthlyChart: AdminRevenueMonth[] = [];
-  for (let i = 11; i >= 0; i--) {
-    const mStart = addMonths(monthStart, -i);
-    const mEnd = addMonths(mStart, 1);
-    const chunk = sumInRange(mStart, mEnd);
-    monthlyChart.push({
-      month: monthLabel(mStart),
-      subscriptions: Math.round(chunk.subs),
-      recruitmentFees: Math.round(chunk.recruit),
-      mentorSessions: Math.round(chunk.sessions),
-    });
-  }
+  const pct = (n: number) => (all.total > 0 ? Math.round((n / all.total) * 100) : 0);
 
-  const pct = (n: number) =>
-    totalAllTime > 0 ? Math.round((n / totalAllTime) * 100) : 0;
-
-  const transactions: import("@/types/admin").AdminTransactionRow[] = [
-    ...recruitmentPaid.map((p) => ({
-      id: p.id,
-      date: (p.paidAt ?? p.createdAt).toISOString(),
-      type: "RECRUITMENT" as const,
-      partyName: p.employer.name ?? p.employer.email,
-      amount: p.amount,
-      total: p.totalAmount,
-      status: p.status,
-    })),
-    ...mentorSessions.map((s) => ({
-      id: s.id,
-      date: (s.endedAt ?? s.createdAt).toISOString(),
-      type: "SESSION" as const,
-      partyName: s.mentor.user.name ?? s.mentee.name ?? "Session",
-      amount: s.price,
-      total: s.price,
-      status: "PAID",
-    })),
-    ...subscriptionUsers.map((u) => ({
-      id: `sub-${u.id}`,
-      date: (u.subscriptionStart ?? new Date()).toISOString(),
-      type: "SUBSCRIPTION" as const,
-      partyName: u.name ?? u.email,
-      amount: subscriptionAmountForTier(u.subscriptionTier),
-      total: subscriptionAmountForTier(u.subscriptionTier),
-      status: "PAID",
-    })),
-  ]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 100);
+  const transactions: import("@/types/admin").AdminTransactionRow[] = ledger.entries
+    .filter((e) => e.source !== "estimated")
+    .slice(0, 200)
+    .map((e) => ({
+      id: e.id,
+      date: e.date.toISOString(),
+      type: e.kind,
+      partyName: e.party,
+      amount: e.base,
+      total: e.total,
+      status: e.status,
+      source: e.source,
+    }));
 
   return {
-    totalAllTime: Math.round(totalAllTime),
-    thisMonth: Math.round(thisMonthTotal),
-    lastMonth: Math.round(lastMonthTotal),
+    totalAllTime: Math.round(all.total),
+    thisMonth: Math.round(thisM.total),
+    lastMonth: Math.round(lastM.total),
     growthPercent,
     breakdown: {
-      subscriptions: { amount: Math.round(subsAll), percent: pct(subsAll) },
-      recruitmentFees: { amount: Math.round(recruitAll), percent: pct(recruitAll) },
-      mentorSessions: { amount: Math.round(sessionsAll), percent: pct(sessionsAll) },
+      subscriptions: { amount: Math.round(all.subscriptions), percent: pct(all.subscriptions) },
+      recruitmentFees: { amount: Math.round(all.recruitment), percent: pct(all.recruitment) },
+      mentorSessions: { amount: Math.round(all.sessions), percent: pct(all.sessions) },
     },
-    monthlyChart,
+    monthlyChart: monthlySeries(ledger.entries, 12, now),
     transactions,
+    estimatedSubscriptions: Math.round(all.estimated),
+    refunded: { amount: Math.round(ledger.refundedTotal), count: ledger.refundedCount },
   };
 }
 
@@ -938,8 +785,8 @@ export async function fetchAdminInterviewsPayload(
 export async function fetchAdminSubscriptionsPayload(): Promise<AdminSubscriptionsPayload> {
   const prisma = getPrisma();
   const now = new Date();
-  const monthStart = startOfMonth(now);
-  const monthEnd = addMonths(monthStart, 1);
+  const monthStart = riyadhStartOfMonth(now);
+  const monthEnd = riyadhAddMonths(monthStart, 1);
 
   const [tierCounts, paidSubs, recentPayments, activeSubscribers] = await Promise.all([
     prisma.user.groupBy({

@@ -320,7 +320,7 @@ export const authConfig: NextAuthConfig = {
               where: { email: { equals: email, mode: "insensitive" } },
             });
             if (!existing) {
-              await prisma.user.create({
+              const created = await prisma.user.create({
                 data: {
                   email,
                   name: user.name,
@@ -330,6 +330,13 @@ export const authConfig: NextAuthConfig = {
                   emailVerified: new Date(),
                   profile: { create: { language: "ar" } },
                 },
+                select: { id: true },
+              });
+              const { recordUserEvent } = await import("@/lib/user-activity");
+              await recordUserEvent({
+                userId: created.id,
+                action: "USER_REGISTER",
+                provider: "google",
               });
             }
           });
@@ -396,6 +403,33 @@ export const authConfig: NextAuthConfig = {
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   secret: getAuthSecret(),
+  events: {
+    /** Audit trail for the admin "All users" pages (last login, country). Never blocks sign-in. */
+    async signIn({ user, account }) {
+      try {
+        const prisma = getPrisma();
+        let userId: string | null = null;
+        if (account?.provider === "google" && user.email) {
+          const row = await prisma.user.findFirst({
+            where: { email: { equals: user.email.trim().toLowerCase(), mode: "insensitive" } },
+            select: { id: true },
+          });
+          userId = row?.id ?? null;
+        } else if (user.id) {
+          userId = user.id;
+        }
+        if (!userId) return;
+        const { recordUserEvent } = await import("@/lib/user-activity");
+        await recordUserEvent({
+          userId,
+          action: "USER_LOGIN",
+          provider: account?.provider ?? "credentials",
+        });
+      } catch (err) {
+        console.error("[auth] signIn event logging failed:", err);
+      }
+    },
+  },
   /** Helps `/api/auth/*` when host is localhost, 127.0.0.1, LAN IP, or tunnels (avoids flaky session fetches). */
   trustHost: true,
 });
