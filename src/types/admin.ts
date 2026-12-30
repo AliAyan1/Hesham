@@ -103,6 +103,7 @@ export type AdminStatsPayload = {
   pendingPayouts: PendingPayoutRow[];
   pendingPayoutsTotal: number;
   activity: AdminActivityItem[];
+  locations?: { rows: { label: string; count: number }[]; total: number; known: number };
 };
 
 export type AdminUserRow = {
@@ -117,6 +118,8 @@ export type AdminUserRow = {
   jobsPostedCount: number;
   joinedAt: string;
   status: "ACTIVE" | "SUSPENDED";
+  location?: string | null;
+  locationSource?: "login" | "signup" | "profile" | null;
 };
 
 export type AdminUsersListPayload = {

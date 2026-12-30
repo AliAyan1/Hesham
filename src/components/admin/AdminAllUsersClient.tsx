@@ -187,8 +187,8 @@ export function AdminAllUsersClient() {
           </a>
         </div>
         <p className="text-xs text-[#6B7280]">
-          {data.total} match{data.total === 1 ? "" : "es"}. Country and last login are recorded from the day this feature
-          went live; older users show “—” until they sign in again.
+          {data.total} match{data.total === 1 ? "" : "es"}. Location = last login place, else sign-up place, else what the user wrote in their profile. Login places are recorded from
+          the day this feature went live, so older users fill in as they sign in again.
         </p>
       </div>
 
@@ -198,7 +198,7 @@ export function AdminAllUsersClient() {
             <tr>
               <th className="px-3 py-2 text-start">User</th>
               <th className="px-3 py-2 text-start">Role / plan</th>
-              <th className="px-3 py-2 text-start">Country</th>
+              <th className="px-3 py-2 text-start">Location</th>
               <th className="px-3 py-2 text-start">Joined</th>
               <th className="px-3 py-2 text-start">Last login</th>
               <th className="px-3 py-2 text-start">Activity</th>
@@ -244,7 +244,6 @@ function Row({ u }: { u: DirectoryRow }) {
         : u.role === "MENTOR"
           ? "Mentor"
           : "—";
-  const country = u.signupCountry ?? u.lastCountry;
   return (
     <tr className="border-t border-[#EEF2F7] align-top hover:bg-[#F8FAFC]">
       <td className="px-3 py-2">
@@ -263,7 +262,18 @@ function Row({ u }: { u: DirectoryRow }) {
           {PLAN_LABEL[u.subscriptionTier] ?? u.subscriptionTier}
         </span>
       </td>
-      <td className="px-3 py-2">{country ?? "—"}</td>
+      <td className="px-3 py-2 text-xs">
+        {u.location ? (
+          <>
+            <span>{u.location}</span>
+            {u.locationSource === "profile" ? (
+              <span className="ms-1 text-[10px] text-[#9CA3AF]">(self-reported)</span>
+            ) : null}
+          </>
+        ) : (
+          "—"
+        )}
+      </td>
       <td className="px-3 py-2 text-xs">{fmtDate(u.joinedAt)}</td>
       <td className="px-3 py-2 text-xs">
         {fmtDateTime(u.lastLoginAt)}

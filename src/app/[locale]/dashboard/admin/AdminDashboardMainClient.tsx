@@ -12,6 +12,7 @@ import { AdminDashboardCharts } from "@/components/admin/AdminDashboardCharts";
 import { AdminDashboardPending } from "@/components/admin/AdminDashboardPending";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminStatCard } from "@/components/admin/AdminStatCard";
+import { AdminLocationCard } from "@/components/admin/AdminLocationCard";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 import { useAdminPolling } from "@/hooks/useAdminPolling";
@@ -165,6 +166,8 @@ export default function AdminDashboardMainClient() {
           borderColor="#7C3AED"
         />
       </section>
+
+      {data.locations ? <AdminLocationCard data={data.locations} /> : null}
 
       <AdminDashboardCharts
         userGrowth={data.userGrowth}

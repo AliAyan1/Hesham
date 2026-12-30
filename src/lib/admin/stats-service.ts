@@ -6,6 +6,7 @@ import {
   type Prisma,
 } from "@prisma/client";
 import { getPrisma } from "@/lib/db";
+import { fetchLocationBreakdown, resolveUserLocations } from "@/lib/admin/user-location";
 import {
   riyadhAddMonths,
   riyadhStartOfMonth,
@@ -404,6 +405,7 @@ export async function fetchAdminStatsPayload(): Promise<AdminStatsPayload> {
     pendingPayouts,
     pendingPayoutsTotal: Math.round(pendingPayoutsTotal),
     activity,
+    locations: await fetchLocationBreakdown().catch(() => undefined),
   };
 }
 
@@ -649,6 +651,7 @@ export async function fetchAdminUsersList(params: {
     stats.total = total;
   }
 
+  const locationBy = await resolveUserLocations(filtered.map((u) => u.id));
   const items: import("@/types/admin").AdminUserRow[] = filtered.map((u) => ({
     id: u.id,
     name: u.name,
@@ -661,6 +664,8 @@ export async function fetchAdminUsersList(params: {
     jobsPostedCount: u._count.jobs ?? 0,
     joinedAt: u.createdAt.toISOString(),
     status: userStatusFromSuspended(u.proctoringSuspendedUntil),
+    location: locationBy.get(u.id)?.label ?? null,
+    locationSource: locationBy.get(u.id)?.source ?? null,
   }));
 
   return {
