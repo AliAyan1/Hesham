@@ -7,6 +7,7 @@ import {
   type Prisma,
 } from "@prisma/client";
 import { getPrisma } from "@/lib/db";
+import { resolveUserLocations, type LocationSource } from "@/lib/admin/user-location";
 import { loadRevenueLedger, sumLedger } from "@/lib/admin/revenue-ledger";
 
 /**
@@ -48,6 +49,9 @@ export type DirectoryRow = {
   signupCountry: string | null;
   lastLoginAt: string | null;
   lastCountry: string | null;
+  /** Best known place: last login > sign-up (IP geo) > self-reported profile/office. */
+  location: string | null;
+  locationSource: LocationSource | null;
   loginCount: number;
   applications: number;
   assessments: number;
@@ -148,6 +152,7 @@ async function enrich(
   if (users.length === 0) return [];
   const prisma = getPrisma();
   const ids = users.map((u) => u.id);
+  const locationBy = await resolveUserLocations(ids);
 
   const [lastLogins, loginCounts, signups, apps, assessments, interviews, jobs, paid] =
     await Promise.all([
@@ -222,6 +227,8 @@ async function enrich(
       signupCountry: signup ? geoOf(signup.newData).country : null,
       lastLoginAt: last?.createdAt.toISOString() ?? null,
       lastCountry: last ? geoOf(last.newData).country : null,
+      location: locationBy.get(u.id)?.label ?? null,
+      locationSource: locationBy.get(u.id)?.source ?? null,
       loginCount: loginCountBy.get(u.id) ?? 0,
       applications: appBy.get(u.id) ?? 0,
       assessments: assBy.get(u.id) ?? 0,
@@ -307,13 +314,13 @@ export async function exportAdminUsersCsv(p: Omit<DirectoryParams, "page" | "pag
 
   const header = [
     "name", "email", "role", "plan", "status", "email_verified", "joined_at",
-    "signup_country", "last_login_at", "last_login_country", "login_count",
+    "location", "location_source", "signup_country", "last_login_at", "last_login_country", "login_count",
     "applications", "assessments_done", "interviews_done", "jobs_posted", "total_paid_sar",
   ];
   const lines = rows.map((r) =>
     [
       r.name, r.email, r.role, r.subscriptionTier, r.status, r.emailVerified, r.joinedAt,
-      r.signupCountry, r.lastLoginAt, r.lastCountry, r.loginCount,
+      r.location, r.locationSource, r.signupCountry, r.lastLoginAt, r.lastCountry, r.loginCount,
       r.applications, r.assessments, r.interviews, r.jobsPosted, r.totalPaid,
     ]
       .map(csvCell)

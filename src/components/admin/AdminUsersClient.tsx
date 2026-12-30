@@ -152,6 +152,7 @@ export function AdminUsersClient({
               <th className="px-3 py-2">
                 {role === "job-seeker" ? t("colApplications") : t("colApplications")}
               </th>
+              <th className="px-3 py-2 text-start">Location</th>
               <th className="px-3 py-2">{t("colJoined")}</th>
               <th className="px-3 py-2">{t("colStatus")}</th>
               <th className="px-3 py-2 text-end">{t("colActions")}</th>
@@ -160,7 +161,7 @@ export function AdminUsersClient({
           <tbody>
             {data.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-3 py-8 text-center text-[#6B7280]">
+                <td colSpan={8} className="px-3 py-8 text-center text-[#6B7280]">
                   {t("empty")}
                 </td>
               </tr>
@@ -253,6 +254,12 @@ function UserRow({
           : user.jobsPostedCount}
       </td>
       <td className="px-3 py-2">{user.applicationsCount}</td>
+      <td className="px-3 py-2 text-xs">
+        {user.location ?? "—"}
+        {user.location && user.locationSource === "profile" ? (
+          <span className="ms-1 text-[10px] text-[#9CA3AF]">(self-reported)</span>
+        ) : null}
+      </td>
       <td className="px-3 py-2 text-xs">
         {new Date(user.joinedAt).toLocaleDateString()}
       </td>
